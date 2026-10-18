@@ -104,7 +104,9 @@ const { type, title, season, summary, scenes } = Astro.props;
     margin-right: auto;
     text-align: center;
     padding: var(--space-12) var(--space-8);
-    background: radial-gradient(ellipse 90% 80% at 50% 50%,
+    /* closest-side: the light must be gone before the box ends. The old
+       90% x 80% radii ran past the edges, so a rounded card showed. */
+    background: radial-gradient(closest-side at 50% 50%,
       color-mix(in srgb, var(--season-ground) 92%, white) 0%,
       color-mix(in srgb, var(--season-ground) 55%, transparent) 55%,
       transparent 100%);

@@ -51,17 +51,32 @@ const recaps = sortForestEntries(
 
 <style>
   /* Whimsy's own voice, set apart from the description above it. Baloo 2 and
-     a mint rule — the studio never raises its voice, so this does not shout
-     either; it just stops being the same speaker. */
+     a hand-written opening mark — the studio never raises its voice, so this
+     does not shout either; it just stops being the same speaker. The mark
+     replaced a 3px rule: a straight bar is the one hard edge this page had. */
   .whimsy-quote {
-    margin: var(--space-12) 0 0;
-    padding-left: clamp(var(--space-4), 3vw, var(--space-8));
-    border-left: 3px solid var(--mint);
+    position: relative;
+    margin: var(--space-16) 0 0;
+    padding-left: clamp(var(--space-8), 5vw, var(--space-12));
     font-family: var(--font-display);
     font-weight: 500;
     font-size: clamp(1.15rem, 1.7vw, 1.5rem);
     line-height: 1.5;
     color: var(--ink-green);
+  }
+  .whimsy-quote::before {
+    content: "“";
+    position: absolute;
+    top: -0.2em;
+    left: -0.16em;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 7rem;
+    line-height: 1;
+    color: var(--blush);
+    text-shadow: 2px 2px 0 var(--mint);
+    rotate: -8deg;
+    pointer-events: none;
   }
   .whimsy-quote p { margin: 0 0 var(--space-4); }
   .whimsy-quote p:last-child { margin-bottom: 0; }

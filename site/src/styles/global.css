@@ -244,3 +244,46 @@ html.js .reveal.is-visible {
     animation: none !important;
   }
 }
+
+/* ---- the pearl: a dream with no art yet ----
+   Shared by the landing's sky and the field page, so the click carries the
+   same object across. An object, not a placeholder: a short edge, a light
+   rim, two lights turning inside. Rotation only; gradients rasterise once. */
+  .pearl {
+    position: relative;
+    box-shadow: inset 0 0 0 2px rgb(255 253 246 / .7), inset 0 -10px 24px rgb(190 236 206 / .55);
+    overflow: hidden;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 50%, rgb(252 242 244 / .95) 0 26%, rgb(252 242 244 / 0) 64%),
+      radial-gradient(circle at 50% 50%, rgb(209 239 222) 0 40%, rgb(209 239 222 / 0) 72%);
+  }
+  /* Two lights turning slowly inside it, mint and blush, so the waiting
+     dream is alive without a picture: a pearl, not a placeholder. Rotation
+     only — the gradients rasterise once and the compositor turns them. */
+  .pearl::before,
+  .pearl::after {
+    content: "";
+    position: absolute;
+    inset: -10%;
+    border-radius: 50%;
+  }
+  .pearl::before {
+    background:
+      radial-gradient(circle at 30% 34%, rgb(248 209 209) 0 14%, rgb(248 209 209 / 0) 46%),
+      radial-gradient(circle at 72% 66%, rgb(190 236 206) 0 16%, rgb(190 236 206 / 0) 48%);
+    mix-blend-mode: multiply;
+  }
+  .pearl::after {
+    background:
+      radial-gradient(circle at 40% 30%, rgb(255 255 255 / .85) 0 6%, rgb(255 255 255 / 0) 24%),
+      radial-gradient(circle at 64% 40%, rgb(248 209 209 / .7) 0 8%, rgb(248 209 209 / 0) 30%);
+  }
+  html.js .pearl::before { animation: pearl-turn 26s linear infinite; }
+  html.js .pearl::after  { animation: pearl-turn 41s linear infinite reverse; }
+  @keyframes pearl-turn { to { rotate: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .pearl::before,
+  html.js .pearl::after { animation: none !important; }
+}

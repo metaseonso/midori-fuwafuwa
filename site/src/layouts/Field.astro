@@ -27,6 +27,11 @@ interface Props {
 }
 
 const { title, description, eyebrow, name, tagline, image, recaps } = Astro.props;
+// "Dream field 03" → the words set in capitals, the number by hand, as on
+// the landing's sky.
+const cut = eyebrow.lastIndexOf(" ");
+const eyebrowLabel = cut > 0 ? eyebrow.slice(0, cut) : eyebrow;
+const eyebrowNo = cut > 0 ? eyebrow.slice(cut + 1) : "";
 
 // Shared with this field's dream in the sky, so the painting you clicked
 // becomes this hero instead of the page cutting to it.
@@ -51,7 +56,7 @@ const vtName = `dream-${slug}`;
 
     <header class="fhero">
       <div class="fhero__word">
-        <p class="fhero__eyebrow">{eyebrow}</p>
+        <p class="fhero__eyebrow">{eyebrowLabel}{eyebrowNo && <> <span class="fhero__no">{eyebrowNo}</span></>}</p>
         <h1 class="fhero__title">{name}</h1>
         <p class="fhero__tagline">{tagline}</p>
       </div>
@@ -76,7 +81,7 @@ const vtName = `dream-${slug}`;
              clearly waiting for something. role/aria-label because a div has
              no alt, and the alt IS the artwork to every AI crawler. */
           <div
-            class="fhero__unformed"
+            class="fhero__unformed pearl"
             style={`view-transition-name: ${vtName}`}
             role="img"
             aria-label="No art yet — a soft bloom of mint and blush light where this field's painting will go."
@@ -90,6 +95,7 @@ const vtName = `dream-${slug}`;
     </section>
 
     <section class="forest" id="forest" aria-label="The forest within">
+      <div class="forest__vine" aria-hidden="true"><span></span></div>
       <div class="forest__head">
         <h2 class="forest__title">The forest within</h2>
         <p class="forest__intro">
@@ -107,29 +113,72 @@ const vtName = `dream-${slug}`;
         </div>
       )}
     </section>
+
+    {/* The page lands on the same cloud floor the sky rests on. The plate is
+        soft only on top, so it runs wider than the screen and its foot is the
+        page's own foot: no straight edge ever shows. */}
+    <div class="field__floor" aria-hidden="true">
+      <img src={withBase("/images/dream/cloud-floor.webp")} width="1200" height="670" alt="" loading="lazy" decoding="async" />
+    </div>
   </main>
 </Layout>
 
 <style>
-  .field { padding-bottom: clamp(var(--space-24), 14vh, 180px); }
-
-  /* ---- back to the hub ---- */
-  .field__back {
+  .field { padding-bottom: 0; }
+  /* The plate is cropped in its own box (object-fit), so the page ends
+     exactly at the floor: a moved picture still counts toward page height.
+     Measured off the file's alpha: the painting starts at row 160 of 670,
+     so the box shows rows 0–420 and starts that empty top 160 rows early,
+     over the forest's open ground. Only the sides are clipped. */
+  .field__floor {
+    --fw: max(120vw, 760px);
     position: relative;
-    z-index: 5;
+    z-index: 1;
+    overflow-x: clip;
+    margin-top: calc(var(--fw) * -160 / 1200 + clamp(var(--space-16), 10vh, var(--space-24)));
+    pointer-events: none;
+  }
+  .field__floor img {
+    display: block;
+    width: var(--fw);
+    max-width: none;
+    margin-left: calc((100% - var(--fw)) / 2);
+    aspect-ratio: 1200 / 420;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+
+  /* ---- back to the hub ----
+     Pinned: The Kits runs five screens, and the way home should never
+     scroll away. A 44px target, on a soft paper halo so it reads over any
+     cloud that drifts beneath it — a pill shape, never a box. */
+  .field__back {
+    position: sticky;
+    top: 0;
+    z-index: 20;
     margin: 0;
-    padding: var(--space-8) var(--space-8) 0;
+    padding: var(--space-4) var(--space-6) 0;
+    height: 0;
+    overflow: visible;
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: var(--text-sm);
-    letter-spacing: 0.06em;
+    font-size: var(--text-base);
+    letter-spacing: 0.02em;
   }
   .field__back a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-full);
+    background: rgb(244 237 214 / .82);
+    box-shadow: 0 0 0 1px rgb(255 253 246 / .9), var(--shadow-sm);
     color: var(--mint-deep);
     text-decoration: none;
-    transition: color var(--dur-ui) var(--ease-standard);
+    transition: color var(--dur-ui) var(--ease-standard), translate var(--dur-ui) var(--ease-out-soft);
   }
-  .field__back a:hover { color: var(--ink); }
+  .field__back a:hover { color: var(--ink); translate: -3px 0; }
 
   /* ---- the opening ----
      Same grid, type scale and bleed as a World block on the landing, so
@@ -156,6 +205,32 @@ const vtName = `dream-${slug}`;
     text-transform: uppercase;
     color: var(--mint-deep);
     margin: 0 0 var(--space-4);
+  }
+  .fhero__no {
+    display: inline-block;
+    font-family: var(--font-hand);
+    font-size: 1.9rem;
+    letter-spacing: 0;
+    text-transform: none;
+    rotate: -6deg;
+    margin-left: var(--space-2);
+    vertical-align: -0.2em;
+  }
+  /* The light the dream gave off in the sky comes with it: a warm glow
+     behind the painting. Opacity-free and static — it costs one paint. */
+  .fhero::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    right: -6%;
+    top: 50%;
+    width: min(70vw, 820px);
+    aspect-ratio: 1;
+    translate: 0 -50%;
+    pointer-events: none;
+    background:
+      radial-gradient(closest-side, rgb(255 253 246) 0 30%, rgb(255 253 246 / .6) 52%, rgb(255 253 246 / 0) 78%),
+      radial-gradient(closest-side, rgb(248 209 209 / .45) 40%, rgb(248 209 209 / 0) 100%);
   }
   .fhero__title {
     font-size: clamp(2.8rem, 7vw, 5rem);
@@ -214,13 +289,18 @@ const vtName = `dream-${slug}`;
     will-change: translate;
   }
 
+  /* The pearl from the landing's sky (global.css), the same object at a
+     field's scale. An object keeps its edge: the frame's long bleed would
+     smear it back into the smudge it replaced. */
   .fhero__unformed {
     aspect-ratio: 1;
-    width: 100%;
-    background:
-      radial-gradient(circle at 44% 40%, rgb(248 209 209 / 0.85) 0%, rgb(248 209 209 / 0) 46%),
-      radial-gradient(circle at 58% 56%, rgb(190 236 206 / 0.95) 0%, rgb(190 236 206 / 0) 52%),
-      radial-gradient(circle at 50% 50%, rgb(209 239 222 / 0.8) 0%, rgb(209 239 222 / 0) 68%);
+    width: 72%;
+    margin: 0 auto;
+  }
+  .fhero__art:has(.pearl) {
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   /* ---- the prose ---- */
@@ -247,6 +327,39 @@ const vtName = `dream-${slug}`;
     margin: clamp(var(--space-24), 18vh, 200px) auto 0;
     padding: 0 var(--space-6);
     text-align: center;
+  }
+  /* The forest grows as you walk it: a vine down the left of the entries,
+     extending from the top as the section passes. It slides out of a clip
+     (translate only), so the drawing is never squashed. It sits outside the
+     widest entry (a grove, 58rem), so it never crosses a line of text, and
+     it is not drawn where there is no room for it. */
+  .forest__vine {
+    position: absolute;
+    z-index: -1;
+    top: clamp(var(--space-24), 18vh, 200px);
+    bottom: 0;
+    left: calc(50% - 32rem);
+    width: 44px;
+    overflow: clip;
+    pointer-events: none;
+  }
+  .forest__vine span {
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 240'%3E%3Cpath d='M22 0c-9 30 9 50 0 80s9 50 0 80 9 50 0 80' fill='none' stroke='%23748872' stroke-width='2' stroke-linecap='round' opacity='.55'/%3E%3Cpath d='M20 46c-10-6-16-3-18 3 8 4 14 3 18-3z' fill='%23BEECCE'/%3E%3Cpath d='M24 122c10-7 16-4 18 2-8 5-14 4-18-2z' fill='%23BEECCE'/%3E%3Cpath d='M21 196c-9-3-14 1-15 6 8 2 13 0 15-6z' fill='%23F8D1D1'/%3E%3C/svg%3E") bottom center / 44px 240px repeat-y;
+  }
+  @media (max-width: 1100px) { .forest__vine { display: none; } }
+  @supports (animation-timeline: view()) {
+    html.js .forest__vine span {
+      animation: forest-vine linear both;
+      animation-timeline: --forest;
+      animation-range: cover 8% cover 72%;
+    }
+  }
+  .forest { view-timeline-name: --forest; }
+  @keyframes forest-vine {
+    from { translate: 0 -100%; }
+    to   { translate: 0 0; }
   }
   .forest__head { max-width: 34rem; margin: 0 auto clamp(var(--space-16), 9vh, var(--space-24)); }
   .forest__title {
@@ -316,7 +429,8 @@ const vtName = `dream-${slug}`;
     }
     /* Art first on a narrow screen: the painting is the invitation. */
     .fhero__art { order: -1; }
-    .field__back { padding: var(--space-6) var(--space-6) 0; }
+    .fhero::before { right: 50%; top: 30%; translate: 50% -50%; width: 110vw; }
+    .field__back { padding: var(--space-3) var(--space-4) 0; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -329,5 +443,6 @@ const vtName = `dream-${slug}`;
       translate: none !important;
     }
     html.js .fhero__img { scale: 1.14 !important; }
+    html.js .forest__vine span { animation: none !important; translate: none !important; }
   }
 </style>

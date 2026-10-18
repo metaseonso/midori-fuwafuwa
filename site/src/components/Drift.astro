@@ -41,6 +41,9 @@ const SIZES: Record<string, [number, number]> = {
   "island-misty": [900, 491],
 };
 const [iw, ih] = SIZES[src];
+// Arrival: each bank starts a little nearer the middle and parts outward to
+// its place, the landing's parting in miniature.
+const inX = parseFloat(left) < 50 ? 7 : -7;
 ---
 
 <img
@@ -52,7 +55,7 @@ const [iw, ih] = SIZES[src];
   aria-hidden="true"
   loading="lazy"
   decoding="async"
-  style={`--w:${w}vw; --top:${top}; --left:${left}; --drift:${drift}vh; --sx:${flip ? -1 : 1};`}
+  style={`--w:${w}vw; --top:${top}; --left:${left}; --drift:${drift}vh; --sx:${flip ? -1 : 1}; --in-x:${inX}vw;`}
 />
 
 <style>
@@ -72,13 +75,21 @@ const [iw, ih] = SIZES[src];
     will-change: transform;
   }
 
+  /* On `translate`, so it composes with the scroll hang on `transform`. */
+  html.js .drift { animation: drift-part 1.6s var(--ease-out-soft) both; }
+  @keyframes drift-part {
+    from { translate: var(--in-x) 0; }
+    to   { translate: 0 0; }
+  }
+
   .drift--back  { z-index: 1; }
   .drift--front { z-index: 3; }
 
   @supports (animation-timeline: scroll()) {
+    /* Both channels listed together: one `animation` overwrites another. */
     html.js .drift {
-      animation: hang linear both;
-      animation-timeline: scroll(root);
+      animation: drift-part 1.6s var(--ease-out-soft) both, hang linear both;
+      animation-timeline: auto, scroll(root);
     }
   }
   @keyframes hang {
@@ -93,6 +104,7 @@ const [iw, ih] = SIZES[src];
   @media (prefers-reduced-motion: reduce) {
     html.js .drift {
       animation: none !important;
+      translate: none !important;
       transform: translate(-50%, -50%) scaleX(var(--sx)) !important;
     }
   }

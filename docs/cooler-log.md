@@ -31,3 +31,13 @@ The 100-round pass on the landing (founder, 2026-10-18). Ten rounds per version;
 | 18 | v1.8 | Couple App pearl: short feather (86%) and a light rim: an object, not a smudge. | `r18` |
 | 19 | v1.9 | Inside the cloud is pastel: the mist carries blush and mint at the frame edges. | `r19` |
 | 20 | **v2.0** | Synthesis. Sky life (dust, rays, pearl, bob) sleeps until the sky opens (`.is-open`, one flip per crossing). Every scroll keyframe is transform + opacity only: `visibility` / `pointer-events` moved to the class. Dust 24 → 16. 1×: 0.37% slow (old ~1%). 4× CPU: 5.9% → 2.9% (old 2.2%). Landing: same box; 7,537 edge pixels differ by ≤46 levels because the mark is now its own GPU layer (sharpness 6.24 vs 6.18). Click, Back (1260/1260), Tab to dreams checked. | `p5.sh`, `land.py`, `vt.py`, `v2d` |
+| 21 | v2.1 | The pearl is one shared style (`global.css` `.pearl`) on the landing and the Couple App field: the click carries the same object. The field's old blurry bloom is gone. | `r21` |
+| 22 | v2.2 | Field hero carries the dream's light: a warm glow behind the painting. The field number is hand-lettered. | `r22` |
+| 23 | v2.3 | Back to the Dreamland: pinned pill, 158×44px, paper halo. The Kits runs five screens; the way home no longer scrolls away. | box measured at scroll 3000 |
+| 24 | v2.4 | The forest grows: a vine extends down beside the entries as the section passes (translate out of a clip; scaling squashed the drawing). Outside the widest entry; hidden under 1100px. | `r24` |
+| 25 | v2.5 | Whimsy's quote: the 3px rule (the page's one hard edge) → a blush opening mark. | `r25` |
+| 26 | v2.6 | Each field lands on the cloud floor. Cropped in its own box from the measured alpha (art starts at row 160/670): no clipped top, no extra page height. | `r26` 1440 + 390 |
+| 27 | v2.7 | All 20 forest source links pointed at `#` (jumped to the top). They render as hand-lettered labels until a real address exists; real links get a 44px hit area. | 0 `href="#"` in `dist/fields` |
+| 28 | v2.8 | Grove clearing fades out inside its box (`closest-side`): it showed as a rounded card. | `r28c` contrast-boosted |
+| 29 | v2.9 | Field arrival: the cloud banks part outward to their places (1.6s, `translate`, composes with the scroll hang). | left edges 931→1008, 34→-43 |
+| 30 | **v3.0** | Synthesis. Contrast: 0 fails on landing, three fields, 1440 + 390. Landing 1×: 0.0% slow; 4×: 2.26% (old 2.22%). Kits field: 0.0%. Click → field, Back → 1260/1260. | `contrast.py`, `p5.sh`, `vt.py` |

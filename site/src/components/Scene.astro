@@ -9,6 +9,9 @@ interface Props {
   asset: { kind: "sprout" | "leaf" | "bud" | "blossom" | "branch"; alt: string };
 }
 const { prose, mood, sourceLabel, sourceHref, asset } = Astro.props;
+// The recap fixtures carry "#" until a source has a real address. A link to
+// "#" jumps the visitor to the top of the page, so it is a label until then.
+const hasSource = sourceHref.trim() !== "" && sourceHref.trim() !== "#";
 ---
 
 <article class="scene reveal">
@@ -58,7 +61,9 @@ const { prose, mood, sourceLabel, sourceHref, asset } = Astro.props;
 
   <div class="scene__meta">
     <span class="scene__mood">{mood}</span>
-    <a class="scene__source" href={sourceHref}>{sourceLabel}</a>
+    {hasSource
+      ? <a class="scene__source" href={sourceHref}>{sourceLabel}</a>
+      : <span class="scene__source scene__source--label">{sourceLabel}</span>}
   </div>
 </article>
 
@@ -107,5 +112,13 @@ const { prose, mood, sourceLabel, sourceHref, asset } = Astro.props;
     color: var(--text-muted);
     text-decoration: underline;
     text-decoration-color: var(--sage);
+    /* A 44px target without moving the line: the padding is the hit area. */
+    padding: 14px 0;
+    margin: -14px 0;
+  }
+  .scene__source--label {
+    text-decoration: none;
+    font-family: var(--font-hand);
+    font-size: 1.05rem;
   }
 </style>
