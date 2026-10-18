@@ -61,3 +61,13 @@ The 100-round pass on the landing (founder, 2026-10-18). Ten rounds per version;
 | 48 | v4.8 | Forest icons grow up out of their ground as they enter (transform only). | `r48` |
 | 49 | v4.9 | Whimsy's field hero keeps the sky slot's focal framing, so the flight keeps its crop. Tried and **reverted**: a drift on the lower bank (it moves the landing frame; 4× rose to 3.3%). | `r49` |
 | 50 | **v5.0** | Synthesis. 1×: 0.0%; 4×: 2.52% (old 2.22%); Kits field 4×: 0.0%. Contrast 0 fails (4 views). Click, Back (both directions filmed), reduced motion. blocklint 0, tests 3/3. | `p5.sh`, `vt.py`, `vtback.py`, `v5r` |
+| 51 | v5.1 | Aura is a ring (clear at the painting, peak at 52%, gone by 92%) and tan is held to .22: the Kits halo read muddy. | `r51` |
+| 52 | v5.2 | The pearl gets a still, crisp specular glint (`.pearl__glint`, its own layer above the turning lights) and a 93% edge. | `r52c` |
+| 53 | v5.3 | The send-off: as you start into the cloud (14–30%), the mascot paints a ring of 7 blooms into it, once per pass, re-armed at the landing. | 7–9 `.bloom.is-open`, `r53s` |
+| 54 | v5.4 | A grove with four scenes is two by two (it left an orphan in three columns). | `r54s` |
+| 55 | v5.5 | Tried and **reverted**: a slow push-in on each painting (a moving child inside a mask redraws the mask every frame: 1× 0→0.44%). New tool `pab.sh`: old and new interleaved, so load hits both. Delta at 4×: +0.74pt. | `pab.sh` |
+| 56 | v5.6 | Paper grain (inline SVG turbulence, ink-brown at 9%) in the open sky and the field ground. Not on the landing frame. | `r56c`, land diff unchanged |
+| 57 | v5.7 | Phones: the field hero starts below the pinned back pill. | `r57all` |
+| 58 | v5.8 | Phones: the Couple App pearl at 62% with top room. | `r58` |
+| 59 | v5.9 | No-JS check: landing is two still panels (1800px), The Kits field shows every entry and the full vine. | `r59` |
+| 60 | **v6.0** | Synthesis. Send-off trimmed 9 → 7 blooms (+0.2pt at 4×). 4× interleaved: new 3.0% vs old 2.71% (+0.29). Contrast 0 fails. Click / Back both ways. blocklint 0, tests 3/3. An outside design review was commissioned for cycle 7. | `pab.sh`, `vt.py`, `vtback.py` |

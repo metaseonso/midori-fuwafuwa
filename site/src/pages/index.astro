@@ -295,7 +295,7 @@ const CAMERA = [
                   class="glimpse__art pearl"
                   role="img"
                   aria-label="No art yet — a bloom of mint and blush light where this field's painting will go."
-                ></span>
+                ><span class="pearl__glint"></span></span>
               </span>
               <span class="glimpse__word">
                 <span class="glimpse__index">03</span>
@@ -388,6 +388,7 @@ const CAMERA = [
     z-index: -10;
     pointer-events: none;
     background:
+      var(--paper-grain),
       radial-gradient(ellipse 70% 46% at 50% 92%, rgb(252 242 244 / .95), rgb(252 242 244 / 0) 70%),
       radial-gradient(ellipse 60% 40% at 50% 100%, rgb(248 209 209 / .55), rgb(248 209 209 / 0) 72%),
       radial-gradient(circle at 74% 22%, rgb(255 253 246 / .9), rgb(255 253 246 / 0) 34%),
@@ -615,7 +616,8 @@ const CAMERA = [
   html.js .glimpse__bob { animation: dream-bob var(--bob, 9s) linear var(--bob-delay, 0s) infinite alternate; }
   /* Each dream's own light, from §1: the Kits' lanterns, Whimsy's blush,
      the pearl's mint. */
-  .glimpse--01 { --bob: 9.5s; --bob-delay: -2s; --aura: 208 177 149; }
+  /* Tan is the heaviest of the three on mint: it reads muddy above ~.25. */
+  .glimpse--01 { --bob: 9.5s; --bob-delay: -2s; --aura: 208 177 149; --aura-a: .22; }
   .glimpse--02 { --bob: 7.8s; --bob-delay: -5s; --aura: 248 209 209; }
   .glimpse--03 { --bob: 11s;  --bob-delay: -1s; --aura: 190 236 206; }
   @keyframes dream-bob {
@@ -656,7 +658,7 @@ const CAMERA = [
     border-radius: 50%;
     background:
       radial-gradient(closest-side, rgb(255 253 246) 0 34%, rgb(255 253 246 / .7) 50%, rgb(255 253 246 / 0) 78%),
-      radial-gradient(closest-side, rgb(var(--aura) / .55) 40%, rgb(var(--aura) / 0) 100%);
+      radial-gradient(closest-side, rgb(var(--aura) / 0) 30%, rgb(var(--aura) / var(--aura-a, .4)) 52%, rgb(var(--aura) / 0) 92%);
     /* Lit at rest: a dream is a source of light in its sky, not a sticker
        on it. Hover brings it up the rest of the way. */
     opacity: .8;
@@ -683,8 +685,8 @@ const CAMERA = [
   /* The pearl is an object, so it gets an object's edge: a short feather,
      not the painting's long bleed. */
   .glimpse--03 .glimpse__frame {
-    -webkit-mask-image: radial-gradient(closest-side circle, #000 86%, transparent 100%);
-    mask-image: radial-gradient(closest-side circle, #000 86%, transparent 100%);
+    -webkit-mask-image: radial-gradient(closest-side circle, #000 93%, transparent 100%);
+    mask-image: radial-gradient(closest-side circle, #000 93%, transparent 100%);
   }
   /* The pearl itself lives in global.css (.pearl): the field page shows
      the same object, so the click carries it across unchanged. */

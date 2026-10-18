@@ -317,6 +317,32 @@ import { withBase } from "../lib/url";
       }
     }
 
+    // ---- the send-off: as the visitor starts into the cloud, the mascot
+    // paints a ring of colour into it, once per pass. Re-armed only when
+    // they are back at the landing, so scrubbing never repeats it.
+    let armed = true;
+    function onScroll() {
+      if (!journey) return;
+      const travel = journey.offsetHeight - innerHeight;
+      if (travel < 2) return; // the still layout has no journey
+      const t = (scrollY - journey.offsetTop) / travel;
+      if (t < 0.04) armed = true;
+      else if (armed && t > 0.14 && t < 0.3) {
+        armed = false;
+        const r = root.getBoundingClientRect();
+        const cx = r.width / 2;
+        const cy = r.height * 0.46;
+        // Seven, not more: each bloom is a large layer while it lives, and
+        // this fires mid-scroll (measured: nine cost ~0.2pt at 4x CPU).
+        for (let i = 0; i < 7; i++) {
+          const a = (Math.PI * 2 * i) / 7 + Math.random() * 0.4;
+          const rad = 300 + Math.random() * 110;
+          open(cx + Math.cos(a) * rad * 1.35, cy + Math.sin(a) * rad * 0.9, 1.35);
+        }
+      }
+    }
+    addEventListener("scroll", onScroll, { passive: true });
+
     // On the stage, not the mark: the mark retires mid-journey, and the open
     // sky must still answer the cursor after it has gone.
     stage.addEventListener("pointermove", onMove, { passive: true });

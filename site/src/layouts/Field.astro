@@ -102,7 +102,7 @@ const [focal, focalZoom] = FOCAL[slug] ?? ["50% 50%", 1.14];
             style={`view-transition-name: ${vtName}`}
             role="img"
             aria-label="No art yet — a soft bloom of mint and blush light where this field's painting will go."
-          ></div>
+          ><span class="pearl__glint"></span></div>
         )}
       </figure>
     </header>
@@ -141,7 +141,10 @@ const [focal, focalZoom] = FOCAL[slug] ?? ["50% 50%", 1.14];
 </Layout>
 
 <style>
-  .field { padding-bottom: 0; }
+  .field {
+    padding-bottom: 0;
+    background-image: var(--paper-grain), linear-gradient(180deg, #c9edda 0%, #d0efdf 12%, #d8f0e2 30%, #e3f1e4 52%, #ecf0e2 74%, #f2eede 90%, #f4edd6 100%);
+  }
   /* The plate is cropped in its own box (object-fit), so the page ends
      exactly at the floor: a moved picture still counts toward page height.
      Measured off the file's alpha: the painting starts at row 160 of 670,
@@ -454,9 +457,12 @@ const [focal, focalZoom] = FOCAL[slug] ?? ["50% 50%", 1.14];
       gap: var(--space-8);
       max-width: 34rem;
     }
-    /* Art first on a narrow screen: the painting is the invitation. */
+    /* Art first on a narrow screen: the painting is the invitation. It
+       starts below the pinned back pill (12px + 44px), never under it. */
+    .fhero { padding-top: calc(var(--space-12) + var(--space-8)); }
     .fhero__art { order: -1; }
     .fhero::before { right: 50%; top: 30%; translate: 50% -50%; width: 110vw; }
+    .fhero__unformed { width: 62%; margin-top: var(--space-6); }
     .field__back { padding: var(--space-3) var(--space-4) 0; }
   }
 
