@@ -68,7 +68,7 @@ const [focal, focalZoom] = FOCAL[slug] ?? ["50% 50%", 1.14];
     <Drift src="island-misty" w={36}  top="93%" left="97%" drift={26} layer="back" />
 
     <p class="field__back">
-      <a href={withBase("/")}>&larr; the Dreamland</a>
+      <a href={withBase("/#dreams")}>&larr; the Dreamland</a>
     </p>
 
     <header class="fhero" style={`--aura: ${aura}; --focal: ${focal}; --focal-zoom: ${focalZoom};`}>
@@ -199,6 +199,12 @@ const [focal, focalZoom] = FOCAL[slug] ?? ["50% 50%", 1.14];
     transition: color var(--dur-ui) var(--ease-standard), translate var(--dur-ui) var(--ease-out-soft);
   }
   .field__back a:hover { color: var(--ink); translate: -3px 0; }
+  .field__back a:active { scale: .96; }
+  .field__back a:focus-visible {
+    outline: 3px solid var(--mint-deep);
+    outline-offset: 3px;
+    border-radius: var(--radius-full);
+  }
 
   /* ---- the opening ----
      Same grid, type scale and bleed as a World block on the landing, so
@@ -369,7 +375,35 @@ const [focal, focalZoom] = FOCAL[slug] ?? ["50% 50%", 1.14];
     inset: 0;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 240'%3E%3Cpath d='M22 0c-9 30 9 50 0 80s9 50 0 80 9 50 0 80' fill='none' stroke='%23748872' stroke-width='2' stroke-linecap='round' opacity='.55'/%3E%3Cpath d='M20 46c-10-6-16-3-18 3 8 4 14 3 18-3z' fill='%23BEECCE'/%3E%3Cpath d='M24 122c10-7 16-4 18 2-8 5-14 4-18-2z' fill='%23BEECCE'/%3E%3Cpath d='M21 196c-9-3-14 1-15 6 8 2 13 0 15-6z' fill='%23F8D1D1'/%3E%3C/svg%3E") bottom center / 44px 240px repeat-y;
   }
-  @media (max-width: 1100px) { .forest__vine { display: none; } }
+  /* A bud on the vine beside each entry, so the vine holds the entries
+     instead of running past them. Absolute with no `top`: it keeps the
+     entry's own vertical place, and `left` is measured from .forest, the
+     same box the vine is placed in. */
+  .forest__entries :global(.forest-entry)::before {
+    content: "";
+    position: absolute;
+    left: calc(50% - 32rem + 22px - 9px);
+    width: 18px;
+    height: 18px;
+    margin-top: var(--space-6);
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 38%, var(--blush-pale) 0 22%, var(--blush) 60%);
+    box-shadow: 0 0 0 3px var(--mint-soft);
+  }
+  @supports (animation-timeline: view()) {
+    html.js .forest__entries :global(.forest-entry)::before {
+      animation: bud-open linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 30%;
+    }
+  }
+  @keyframes bud-open {
+    from { transform: scale(0); }
+    to   { transform: none; }
+  }
+  @media (max-width: 1100px) {
+    .forest__vine, .forest__entries :global(.forest-entry)::before { display: none; }
+  }
   @supports (animation-timeline: view()) {
     html.js .forest__vine span {
       animation: forest-vine linear both;
@@ -416,10 +450,12 @@ const [focal, focalZoom] = FOCAL[slug] ?? ["50% 50%", 1.14];
      sets opacity: 0 here, so it shows the finished page. Nothing can get
      stuck invisible, and a non-scrolling crawler reads it all. */
   @supports (animation-timeline: view()) {
+    /* The dream keeps floating after you arrive, as it did in the sky:
+       the same breath, on `translate`, beside the settle on `transform`. */
     html.js .fhero__art {
-      animation: fhero-settle linear both;
-      animation-timeline: --frame;
-      animation-range: entry 2% cover 26%;
+      animation: fhero-settle linear both, field-bob 9.5s linear -2s infinite alternate;
+      animation-timeline: --frame, auto;
+      animation-range: entry 2% cover 26%, normal;
     }
     html.js .fhero__word {
       animation: fword-settle linear both;
@@ -441,6 +477,10 @@ const [focal, focalZoom] = FOCAL[slug] ?? ["50% 50%", 1.14];
   @keyframes fhero-settle {
     from { opacity: 0; transform: translateY(64px) scale(0.974); }
     to   { opacity: 1; transform: none; }
+  }
+  @keyframes field-bob {
+    from { translate: 0 7px; }
+    to   { translate: 0 -9px; }
   }
   @keyframes fhero-in-frame {
     from { translate: 0 -5%; }
@@ -477,5 +517,6 @@ const [focal, focalZoom] = FOCAL[slug] ?? ["50% 50%", 1.14];
     }
     html.js .fhero__img { scale: var(--focal-zoom, 1.14) !important; }
     html.js .forest__vine span { animation: none !important; translate: none !important; }
+    html.js .forest__entries :global(.forest-entry)::before { animation: none !important; transform: none !important; }
   }
 </style>

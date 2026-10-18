@@ -81,3 +81,13 @@ The 100-round pass on the landing (founder, 2026-10-18). Ten rounds per version;
 | 68 | v6.8 | Review #12: forest icons 40 → 52px (grove 56 → 64px). | `r68`, boxes 52×52 |
 | 69 | v6.9 | Review #5: the pearl lifts to (58%, 66%), clear of the lower bank. 1440, 1024, 1800 wide checked. | `r69all` |
 | 70 | **v7.0** | Synthesis. 4× interleaved: new 2.16% vs old 2.62% (now faster than main). 1×: 0.46%. Grain had pushed the field eyebrow to 4.48:1 → ink-green 7.0:1, tagline wood-deep 5.5:1. 0 contrast fails. Skipped from the review: back pill (already 44px, measured), copy moves (founders' words), top-edge clouds (founder's reference frame). | `pab.sh`, `contrast.py` |
+| 71 | v7.1 | The field painting keeps floating after arrival (same 9.5s breath as in the sky, on `translate`). Field 4×: 0.0%. | top 99.3 → 94.2 over 3s |
+| 72 | v7.2 | A bud on the vine beside each forest entry, opening as it enters (scale). | `r72` |
+| 73 | v7.3 | One small wisp crosses the open sky behind the dreams (70s, plate-sized layer, sleeps until the sky opens). 4× interleaved: new 2.36% vs old 3.15%. | `r73`, `pab.sh` |
+| 74 | v7.4 | Dark OS theme: forest text had gone cream on the light ground (1.1:1). `.dreamground` pins the light text roles (docs/decisions.md). 0 fails under dark. | `contrast.py` with `SCHEME=dark` |
+| 75 | v7.5 | The back pill's focus ring is round (`radius-full`), not the global 8px corners. | `r75` |
+| 76 | v7.6 | "← the Dreamland" lands in the open sky (`/#dreams`, an anchor at the journey's foot), as Back does. Was: the top of the landing. | scrollY 1260/1260, 1182/1182 phone |
+| 77 | v7.7 | Checked: all three fields prefetched while the sky shows; click → loaded 211ms. | request log |
+| 78 | v7.8 | Speculation rules prerender a field on hover (`moderate`, never eager). Verified: the attempt fires on hover; the test browser refuses it only for automation (`PrerenderingDisabledByDevTools`). Not verified: activation in a normal Chrome. | CDP `Preload` events |
+| 79 | v7.9 | No grey tap rectangle on Android (`-webkit-tap-highlight-color: transparent`); the back pill presses on `:active`. | built CSS |
+| 80 | **v8.0** | Synthesis. Caught: the round-73 wisp showed on the landing frame → hidden until `.is-open`. Landing diff back to 7,537 (layer resample only). 1×: 0.46%. 4× interleaved: new 3.42% vs old 3.06% (+0.36, one 12.9% outlier on new). Contrast 0 fails, light and dark. blocklint 0, tests 3/3. | `land.py`, `pab.sh`, `contrast.py` |

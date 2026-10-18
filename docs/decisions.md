@@ -20,3 +20,12 @@ Choices the docs did not fix. Newest last.
 | Why | Unused since the smooth-scroll script was deleted. Founder approved removal. |
 | Alternative | Keep it as an unused dependency. |
 | Reversible | Yes. `npm i lenis`. |
+
+## 2026-10-19 — The Dreamland pins light text roles under a dark OS theme
+
+| | |
+|---|---|
+| What | `.dreamground` in `site/src/styles/global.css` sets `color-scheme: light` and the light values of `--text-primary`, `--text-emphasis`, `--text-muted`, `--accent-text`, `--surface`. |
+| Why | The painted ground is always light. Under a dark OS theme, `tokens.css` turned text cream: forest text measured 1.1:1. `tokens.css` is a verbatim copy of DESIGN_SYSTEM §7 and is not hand-edited. |
+| Alternative | A dark Dreamland: night versions of every plate and painting. Cost: new art for every plate. |
+| Reversible | Yes. Delete the six declarations. |

@@ -230,6 +230,9 @@ const CAMERA = [
           <div class="heaven" aria-hidden="true"></div>
           <div class="rays" aria-hidden="true"></div>
           <div class="lamp" aria-hidden="true"></div>
+          {/* One small wisp crossing the open sky behind the dreams, so the
+              sky moves on its own while you choose. Plate-sized layer. */}
+          <img class="wisp" src={withBase("/images/dream/island-misty.webp")} width="900" height="491" alt="" aria-hidden="true" loading="eager" decoding="async" />
           <div class="sky__still" aria-hidden="true">
             <Plane src="sky-far" band={[3.669, 44.27]} w={118} top="4%" left="46%" depth={7} drift={0} />
             <Plane src="cloud-floor" w={150} top="98%" left="50%" depth={12} drift={0} />
@@ -307,9 +310,18 @@ const CAMERA = [
           </div>
         </section>
       </div>
+      {/* Where "the Dreamland" links from a field land: the end of the
+          journey, the open sky. At the journey's foot, so the browser's
+          fragment scroll clamps to the end. */}
+      <span id="dreams" class="journey__end" aria-hidden="true"></span>
     </div>
   </main>
 </Layout>
+
+{/* A field is built in the background once the pointer rests on its dream
+    (moderate: hover or touch-start), so the click only reveals it. Never
+    eager: three pages rendering behind the passage would cost its frames. */}
+<script type="speculationrules" is:inline set:html={JSON.stringify({ prerender: [{ where: { href_matches: withBase("/fields/*") }, eagerness: "moderate" }] })}></script>
 
 <script>
   // The sky's own life — dust, rays, the pearl, the bob — runs only while
@@ -353,6 +365,8 @@ const CAMERA = [
 
 <style>
   .dream { position: relative; }
+  .journey { position: relative; }
+  .journey__end { position: absolute; bottom: 0; left: 0; width: 1px; height: 1px; }
 
   /* The stage is the one stacking context the whole scene shares, so a dream
      can sit between two cloud banks: behind the lower bank, in front of the
@@ -447,6 +461,29 @@ const CAMERA = [
     display: none;
   }
   @media (hover: hover) and (pointer: fine) { .lamp { display: block; } }
+
+  .wisp {
+    position: absolute;
+    z-index: -7;
+    left: 0;
+    top: 14%;
+    width: clamp(160px, 15vw, 260px);
+    max-width: none;
+    height: auto;
+    pointer-events: none;
+    translate: -30vw 0;
+    display: none;
+    /* Not part of the landing frame: it appears only once the sky is open
+       (the class flips at 36%, under the mist). */
+    opacity: 0;
+    transition: opacity 1.2s var(--ease-standard);
+  }
+  .stage.is-open .wisp { opacity: 1; }
+  html.js .wisp { animation: wisp-cross 70s linear -24s infinite; }
+  @keyframes wisp-cross {
+    from { translate: -30vw 0; }
+    to   { translate: 115vw 4vh; }
+  }
 
   /* Fairy dust. Each mote is its own few-pixel layer, so the whole drift
      costs almost nothing to composite — one big dusted sheet would cost a
@@ -794,6 +831,7 @@ const CAMERA = [
   /* Sky life sleeps until the sky is open (see the script above). */
   html.js .stage:not(.is-open) .dust span,
   html.js .stage:not(.is-open) .glimpse__bob,
+  html.js .stage:not(.is-open) .wisp,
   html.js .stage:not(.is-open) .pearl::before,
   html.js .stage:not(.is-open) .pearl::after {
     animation-play-state: paused;
@@ -850,6 +888,7 @@ const CAMERA = [
       html.js .sky__still { display: none; }
       html.js .rig--rush { display: block; }
       html.js .emerge { display: block; }
+      html.js .wisp { display: block; }
 
       html.js .rig,
       html.js .arrival__cue,
@@ -973,6 +1012,7 @@ const CAMERA = [
     html.js .dust span { animation: none !important; opacity: .8; }
     html.js .rays { animation: none !important; }
     .lamp { display: none !important; }
+    html.js .wisp { animation: none !important; }
     html.js .arrival__cue svg { animation: none !important; }
     .glimpse__frame, .glimpse__bob::before, .glimpse__name, .glimpse__name::after, .glimpse__art { transition: none; }
   }

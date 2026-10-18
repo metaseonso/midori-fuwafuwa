@@ -54,6 +54,9 @@ img[width][height] {
 
 a {
   color: inherit;
+  /* Android paints a grey rectangle on tap: a hard edge on a site with
+     none. Each control has its own :active press instead. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 a:not([class]) {
@@ -110,6 +113,16 @@ button:focus-visible,
    logo's measured border colour (#F4EDD6), held so the mark can sit on it
    with no seam. ---- */
 .dreamground {
+  /* The Dreamland is a painted, always-light world. tokens.css (DESIGN_SYSTEM
+     §7, not hand-edited) turns the text roles cream under a dark OS theme;
+     on this ground that measured 1.1:1. The roles are pinned to their light
+     values here, and the browser is told the scheme is light. */
+  color-scheme: light;
+  --text-primary: var(--ink);
+  --text-emphasis: var(--ink-green);
+  --text-muted: var(--wood);
+  --accent-text: var(--mint-deep);
+  --surface: #FFFFFF;
   --paper: #f4edd6;
   position: relative;
   overflow-x: clip;
