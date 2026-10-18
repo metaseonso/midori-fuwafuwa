@@ -218,6 +218,24 @@ html.js .reveal.is-visible {
   animation: var(--dur-scene) var(--ease-out-soft) both sink-in;
 }
 
+/* The painting in flight keeps its soft round edge. The field's <img> is
+   unmasked (its mask lives on the figure), so without this the morph showed
+   a hard square for the whole flight. Same bleed as the field's frame. */
+::view-transition-image-pair(dream-the-kits),
+::view-transition-image-pair(dream-whimsy),
+::view-transition-image-pair(dream-couple-app) {
+  -webkit-mask-image: radial-gradient(closest-side circle at 50% 50%,
+    #000 54%, rgba(0, 0, 0, 0.86) 72%, rgba(0, 0, 0, 0.4) 88%, transparent 100%);
+  mask-image: radial-gradient(closest-side circle at 50% 50%,
+    #000 54%, rgba(0, 0, 0, 0.86) 72%, rgba(0, 0, 0, 0.4) 88%, transparent 100%);
+}
+::view-transition-group(dream-the-kits),
+::view-transition-group(dream-whimsy),
+::view-transition-group(dream-couple-app) {
+  animation-duration: var(--dur-scene);
+  animation-timing-function: var(--ease-out-soft);
+}
+
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   ::view-transition-group(*),

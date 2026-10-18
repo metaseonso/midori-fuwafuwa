@@ -228,6 +228,15 @@ import { withBase } from "../lib/url";
     const stage =
       root.closest<HTMLElement>(".stage") ?? root.closest<HTMLElement>(".arrival") ?? root;
 
+    // The mark is gone by 44% of the journey (index.astro, mark-through).
+    // Read from scroll and layout, which a scroll does not dirty — a
+    // computed-style read here would force a style pass on every move.
+    const journey = root.closest<HTMLElement>(".journey");
+    function mascotPresent() {
+      if (!journey || journey.offsetHeight <= stage.offsetHeight + 1) return true;
+      return scrollY < journey.offsetTop + (journey.offsetHeight - innerHeight) * 0.44;
+    }
+
     function frame() {
       cx += (tx - cx) * EASE;
       cy += (ty - cy) * EASE;
@@ -248,15 +257,21 @@ import { withBase } from "../lib/url";
     }
 
     function onMove(e: PointerEvent) {
+      // The camera is measured against the stage, the brush against the
+      // mark's own room: in the still layout they are different boxes.
+      const sr = stage.getBoundingClientRect();
       const r = root.getBoundingClientRect();
       const px = e.clientX - r.left;
       const py = e.clientY - r.top;
 
       // Read once, write once — never interleaved, per the GSAP performance
       // rule that applies just as well to hand-written rAF.
-      tx = (px / r.width - 0.5) * 2;
-      ty = (py / r.height - 0.5) * 2;
+      tx = ((e.clientX - sr.left) / sr.width - 0.5) * 2;
+      ty = ((e.clientY - sr.top) / sr.height - 0.5) * 2;
       nudge();
+
+      // Paint only while the mascot is there to hold the brush.
+      if (!mascotPresent()) return;
 
       if (!seeded) {
         lastX = px;
@@ -302,8 +317,10 @@ import { withBase } from "../lib/url";
       }
     }
 
-    root.addEventListener("pointermove", onMove, { passive: true });
-    root.addEventListener("pointerleave", onLeave, { passive: true });
+    // On the stage, not the mark: the mark retires mid-journey, and the open
+    // sky must still answer the cursor after it has gone.
+    stage.addEventListener("pointermove", onMove, { passive: true });
+    stage.addEventListener("pointerleave", onLeave, { passive: true });
     lean.addEventListener("pointerdown", delight, { passive: true });
     lean.addEventListener("pointerenter", delight, { passive: true });
   }

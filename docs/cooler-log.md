@@ -21,3 +21,13 @@ The 100-round pass on the landing (founder, 2026-10-18). Ten rounds per version;
 | 8 | v0.8 | Slot focal point (`--focal`, `--focal-zoom`). Whimsy frames the fairy and the island, not the script lettering. | `r08` |
 | 9 | v0.9 | Dream numbers hand-lettered (Caveat 1.7rem, -6°, mint-deep with paper halo). | `r09` |
 | 10 | **v1.0** | Synthesis. Dreams and rush plates held at opacity .001 before they show, so they decode at the landing: slow frames 2–3% → 0.3–1%, worst 50 → 33ms (old site ~1%, 33–50ms). Landing frame vs old: 0 pixels differ. Phone and reduced motion checked. | `v1d` `v1m` `v1rm`, `perf.py`, `land.py` |
+| 11 | v1.1 | Cursor camera listens on the stage, not the mark. The open sky now follows the pointer (old: frozen once the mark retired). Brush blooms stop when the mascot is gone, read from scroll, not computed style. | `--pointer-x` 0.795 after scroll (old: empty) |
+| 12 | v1.2 | `.glimpse__bob`: each dream floats whole (painting, glow, name) at 9.5 / 7.8 / 11s. The picture no longer slides inside its circle. | `r12` |
+| 13 | v1.3 | Fairy dust: 24 motes (sparks + out-of-focus orbs), seeded positions, each its own tiny layer. Rises in with the sky. | `r13` |
+| 14 | v1.4 | Choosing: the painting leans in 7% toward its focal point; a brush-stroke underline draws under the name. | `r14` hover shot |
+| 15 | v1.5 | Stage is full height in the passage (was capped at 900px: bare strip on tall screens). Short phones (≤780px) tighten the constellation. | 390×844, 360×740, 430×932, 1440×1100 |
+| 16 | v1.6 | Sun rays: a 1000px repeating-conic plate behind Whimsy, swaying ±5° over 34s, rising with the sky. 1500px cost 1–5% slow frames; 1000px: 0.35–0.73% (old site 0.8–1.6%). | `r16`, `perf.py` (headless GPU) |
+| 17 | v1.7 | The painting in flight keeps its round bleed (`::view-transition-image-pair` mask). It flew as a hard square for 600ms. | `vt` frames |
+| 18 | v1.8 | Couple App pearl: short feather (86%) and a light rim: an object, not a smudge. | `r18` |
+| 19 | v1.9 | Inside the cloud is pastel: the mist carries blush and mint at the frame edges. | `r19` |
+| 20 | **v2.0** | Synthesis. Sky life (dust, rays, pearl, bob) sleeps until the sky opens (`.is-open`, one flip per crossing). Every scroll keyframe is transform + opacity only: `visibility` / `pointer-events` moved to the class. Dust 24 → 16. 1×: 0.37% slow (old ~1%). 4× CPU: 5.9% → 2.9% (old 2.2%). Landing: same box; 7,537 edge pixels differ by ≤46 levels because the mark is now its own GPU layer (sharpness 6.24 vs 6.18). Click, Back (1260/1260), Tab to dreams checked. | `p5.sh`, `land.py`, `vt.py`, `v2d` |
