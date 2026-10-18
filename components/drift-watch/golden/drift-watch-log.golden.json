@@ -1,0 +1,81 @@
+[
+  {
+    "at": 1704067200000,
+    "causedBy": "actor-5",
+    "payload": {
+      "tag": "tag-1",
+      "value": "applied"
+    },
+    "seq": 1,
+    "source": {
+      "id": "actor-5",
+      "states": {}
+    },
+    "target": {
+      "id": "actor-1",
+      "states": {
+        "tag-1": "applied"
+      }
+    },
+    "verb": "state.advanced"
+  },
+  {
+    "at": 1706745600000,
+    "causedBy": "actor-5",
+    "payload": {
+      "tag": "tag-2",
+      "value": "quoted"
+    },
+    "seq": 2,
+    "source": {
+      "id": "actor-5",
+      "states": {}
+    },
+    "target": {
+      "id": "actor-1",
+      "states": {
+        "tag-2": "quoted"
+      }
+    },
+    "verb": "state.advanced"
+  },
+  {
+    "at": 1709424000000,
+    "causedBy": "component:drift-watch",
+    "payload": {
+      "hours": 744,
+      "kind": "Hibernating",
+      "tag": "tag-1"
+    },
+    "seq": 3,
+    "source": {
+      "id": "component:drift-watch",
+      "states": {}
+    },
+    "target": {
+      "id": "tag-1",
+      "states": {}
+    },
+    "verb": "flag.raised"
+  },
+  {
+    "at": 1712102400000,
+    "causedBy": "actor-5",
+    "payload": {
+      "tag": "tag-2",
+      "value": "invoiced"
+    },
+    "seq": 4,
+    "source": {
+      "id": "actor-5",
+      "states": {}
+    },
+    "target": {
+      "id": "actor-1",
+      "states": {
+        "tag-2": "invoiced"
+      }
+    },
+    "verb": "state.advanced"
+  }
+]

@@ -1,0 +1,22 @@
+# Decisions
+
+Choices the docs did not fix. Newest last.
+
+## 2026-10-18 — Block Law installed at the repository root; `site/` stays outside the blocks
+
+| | |
+|---|---|
+| What | `npx github:metaseonso/block-law init` at the root: `laws/`, `components/`, `connections/`, `app/`, `blocklint.config.json`, `.githooks/pre-commit`, `.github/workflows/block-law.yml`. |
+| Why | Account rule: an existing repository gets the law in the first commit of new work. |
+| Scope | `blocklint` scans the four block folders. `site/` (Astro, `.astro` + CSS) is outside them and is not linted. |
+| Design tokens | `site/src/styles/tokens.css` (from `brand/DESIGN_SYSTEM.md`) stays the site's source of colour, space and motion. The account rule: each plant keeps its own look. |
+| Alternative | Rebuild `site/` as law components. Cost: a rewrite of every `.astro` file into TS components with manifests, with no change a visitor can see. |
+| Reversible | Yes. Delete the four folders, the config, the hook and the workflow. |
+
+## 2026-10-18 — `lenis` removed from `site/package.json`
+
+| | |
+|---|---|
+| Why | Unused since the smooth-scroll script was deleted. Founder approved removal. |
+| Alternative | Keep it as an unused dependency. |
+| Reversible | Yes. `npm i lenis`. |

@@ -1,0 +1,22 @@
+{
+  "name": "midori-fuwafuwa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --import tsx --test \"components/**/*.test.ts\" \"connections/**/*.test.ts\" \"laws/**/*.test.ts\"",
+    "lint": "blocklint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "start": "node --import tsx app/main.ts"
+  },
+  "dependencies": {
+    "@seonso/block-law": "github:metaseonso/block-law"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

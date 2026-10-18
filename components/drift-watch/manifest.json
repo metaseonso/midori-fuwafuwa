@@ -1,0 +1,9 @@
+{
+  "name": "drift-watch",
+  "version": "0.1.0",
+  "description": "Raises a flag on a tag whose state has not moved for thirty days.",
+  "laws": ["data", "test"],
+  "consumes": ["state.advanced"],
+  "emits": ["flag.raised"],
+  "renders": false
+}

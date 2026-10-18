@@ -1,0 +1,9 @@
+{
+  "name": "flag-log",
+  "version": "0.1.0",
+  "description": "Builds the drift-watch on the bus and hands every raised flag to the sink the root opened.",
+  "from": ["drift-watch.flag.raised"],
+  "to": [],
+  "laws": ["data"],
+  "adapter": true
+}

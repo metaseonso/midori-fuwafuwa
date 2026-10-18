@@ -1,0 +1,3 @@
+#!/bin/sh
+# Block Law: a red lint does not commit. Installed by `npx github:metaseonso/block-law init` (git config core.hooksPath .githooks).
+npx --no blocklint . || exit 1
