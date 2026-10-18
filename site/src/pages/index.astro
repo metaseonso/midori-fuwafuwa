@@ -104,7 +104,7 @@ const seed = (i: number) => {
   return x - Math.floor(x);
 };
 const DUST_TINTS = ["208 177 149", "248 209 209", "208 177 149", "190 236 206", "248 209 209"];
-const DUST = Array.from({ length: 16 }, (_, i) => ({
+const DUST = Array.from({ length: 12 }, (_, i) => ({
   x: +(6 + seed(i) * 88).toFixed(1),
   y: +(12 + seed(i + 40) * 70).toFixed(1),
   // Every third mote is a soft out-of-focus orb; the rest are sparks.
@@ -862,6 +862,14 @@ const CAMERA = [
     .glimpse--02 .glimpse__name { font-size: 1.3rem; }
     .glimpse--03 .glimpse__name { font-size: 1.15rem; }
   }
+  /* A portrait tablet is a tall frame too: the phone's diagonal, at its own
+     scale, instead of the landscape constellation crowded into the top. */
+  @media (min-width: 601px) and (max-aspect-ratio: 4/5) {
+    .stage { --vp-y: 44%; }
+    .glimpse--01 { --x: 48%; --y: 47%; --size: clamp(300px, 50vw, 460px); }
+    .glimpse--02 { --x: 72%; --y: 18%; --size: clamp(200px, 30vw, 300px); }
+    .glimpse--03 { --x: 28%; --y: 76%; --size: clamp(170px, 24vw, 240px); }
+  }
   /* A short phone has less sky: the constellation tightens, never overlaps. */
   @media (max-width: 600px) and (max-height: 780px) {
     .glimpse--01 { --y: 50%; --size: clamp(180px, 50vw, 230px); }
@@ -978,11 +986,11 @@ const CAMERA = [
     0%, 28% { opacity: 1; }
     42%, 100% { opacity: 0; }
   }
-  /* Peak .72, never 1: the crossing is INSIDE a cloud, so shapes of the
+  /* Peak .58, never 1: the crossing is INSIDE a cloud, so shapes of the
      sky beyond must survive through it. A full whiteout read as a blank page. */
   @keyframes mist-cross {
     0%, 24% { opacity: 0; }
-    36%, 42% { opacity: .72; }
+    36%, 42% { opacity: .58; }
     58%, 100% { opacity: 0; }
   }
   @keyframes dust-in {

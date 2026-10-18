@@ -1,0 +1,73 @@
+---
+// A wrong address still lands in the Dreamland: the whole mark on the sky,
+// and the one way back. No words of its own — the founders wrote none for
+// this page, so it uses only the studio's name and the link the fields use.
+import Layout from "../layouts/Layout.astro";
+import { withBase } from "../lib/url";
+---
+
+<Layout title="Midori Fuwafuwa™" description="Midori Fuwafuwa Studio.">
+  <main id="main" class="lost dreamground">
+    <h1 class="visually-hidden">Midori Fuwafuwa Studio</h1>
+    <div class="lost__glow" aria-hidden="true"></div>
+    <img
+      class="lost__mark"
+      src={withBase("/images/mark/logo.webp")}
+      width="1200"
+      height="1200"
+      alt="The Midori Fuwafuwa Studio mark: a small mint-green fluffy cloud with rosy cheeks, painting at a wooden easel, beneath its name lettered in an arc."
+      fetchpriority="high"
+      decoding="async"
+    />
+    <p class="lost__back"><a href={withBase("/#dreams")}>&larr; the Dreamland</a></p>
+  </main>
+</Layout>
+
+<style>
+  .lost {
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: var(--space-6);
+    padding: var(--space-8) var(--space-6);
+  }
+  /* The landing's warm light behind the mark: it carries the logo's cream
+     out into the sky, so the logo's own edge never shows as a disc. */
+  .lost { position: relative; overflow: clip; }
+  .lost__glow {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: min(130vw, 980px);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    pointer-events: none;
+    background: radial-gradient(closest-side circle, var(--paper) 0 30%, rgba(244, 237, 214, 0.9) 46%, rgba(244, 237, 214, 0.5) 68%, rgba(244, 237, 214, 0) 100%);
+  }
+  .lost__mark, .lost__back { position: relative; }
+  .lost__mark {
+    width: min(70vw, 56vh, 460px);
+    height: auto;
+    -webkit-mask-image: radial-gradient(closest-side circle at 50% 50%, #000 92%, transparent 100%);
+    mask-image: radial-gradient(closest-side circle at 50% 50%, #000 92%, transparent 100%);
+  }
+  .lost__back { margin: 0; font-family: var(--font-display); font-weight: 600; }
+  .lost__back a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--space-6);
+    border-radius: var(--radius-full);
+    background: rgb(244 237 214 / .82);
+    box-shadow: 0 0 0 1px rgb(255 253 246 / .9), var(--shadow-sm);
+    color: var(--mint-deep);
+    text-decoration: none;
+  }
+  .lost__back a:hover { color: var(--ink); }
+  .lost__back a:focus-visible {
+    outline: 3px solid var(--mint-deep);
+    outline-offset: 3px;
+    border-radius: var(--radius-full);
+  }
+</style>

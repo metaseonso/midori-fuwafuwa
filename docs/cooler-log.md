@@ -101,3 +101,13 @@ The 100-round pass on the landing (founder, 2026-10-18). Ten rounds per version;
 | 88 | v8.8 | The pearl's glint slides 5% on hover, like a reflection as you lean in. | `r88` |
 | 89 | v8.9 | Selected text is ink on mint (`::selection`), 9.7:1. | computed ratio |
 | 90 | **v9.0** | Synthesis. Landing diff 7,537 (unchanged since v2.0: layer resample). 1×: 0.46%. 4× interleaved: new 3.0% vs old 2.69% (+0.31). Whimsy field 4×: 0.45%. Contrast 0 fails light and dark. Click / Back / pill. blocklint 0, tests 3/3. | `v9`, `v9m`, `v9rm` |
+| 91 | v9.1 | Mist peak .72 → .58: the rushing clouds now carry the crossing, the cream wash is thinner. | `r91` |
+| 92 | v9.2 | Portrait tablets (≥601px, aspect ≤ 4:5) get the diagonal constellation at tablet sizes; they had the landscape one crowded at the top. | `r92` 768×1024, 834×1194, 1440 |
+| 93 | v9.3 | Sky dust 16 → 12. 4× interleaved: new 1.75% vs old 3.07%. The sky reads the same. | `pab.sh`, `r93` |
+| 94 | v9.4 | The forest vine ends in a blossom that opens as the last entries pass. Phone 4× check: new 2.74% vs old 3.05%. | `r94` |
+| 95 | v9.5 | A Dreamland 404: the whole mark on the sky with the landing's warm glow and the "← the Dreamland" pill (to the open sky). No new words. Not in the sitemap. | `r95all`, contrast 5.01:1 |
+| 96 | v9.6 | `theme-color` #c9edda: the phone's browser bar takes the sky's colour. | meta in all 5 pages |
+| 97 | v9.7 | Removed what nothing uses: `World.astro`, `sky-near` / `sky-front` plates (hard edges, never placed), `logo@900`, two unused mascot formats (−172KB deployed). | grep: 0 references |
+| 98 | v9.8 | The send-off ring is sized to the screen, not fixed pixels: 7/7 blooms on screen at 1440 (was 2), 5/7 on a phone (was 3). | bloom centres measured |
+| 99 | v9.9 | The field hero answers the cursor: words shift against it, the motes with it (written to the two elements directly; a custom property on the hero cost 4% at 4×). Field 4×: 0.42%. | word −5px, air +18px |
+| 100 | **v10.0** | Final synthesis. Landing frame: same box and pixels as main except the 7,537-pixel layer resample along the logo's outline. Landing 1×: 0.46%. 4×: new 1.76% vs main 2.68%. Phone 4×: 2.7% vs 3.2%. Click, Back, pill → open sky. Contrast 0 fails on 4 pages, light and dark. blocklint 0, tests 3/3, typecheck clean. | `v10`, `v10m`, `v10rm` |

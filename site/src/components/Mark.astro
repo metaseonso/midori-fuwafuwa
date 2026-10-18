@@ -336,8 +336,13 @@ import { withBase } from "../lib/url";
         // this fires mid-scroll (measured: nine cost ~0.2pt at 4x CPU).
         for (let i = 0; i < 7; i++) {
           const a = (Math.PI * 2 * i) / 7 + Math.random() * 0.4;
-          const rad = 300 + Math.random() * 110;
-          open(cx + Math.cos(a) * rad * 1.35, cy + Math.sin(a) * rad * 0.9, 1.35);
+          // Just outside the mark, scaled to the room: fixed pixels put the
+          // whole ring off-screen on a phone.
+          // The camera has already zoomed this layer ~1.3× when the ring
+          // fires, so the radius is set inside the edge it should reach.
+          const rad = Math.min(r.width, r.height) * (0.22 + Math.random() * 0.08);
+          const size = Math.min(1.35, r.width / 1000);
+          open(cx + Math.cos(a) * rad * 1.25, cy + Math.sin(a) * rad * 0.95, size);
         }
       }
     }

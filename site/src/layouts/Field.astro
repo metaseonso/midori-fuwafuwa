@@ -137,7 +137,7 @@ const MOTES = Array.from({ length: 16 }, (_, i) => ({
     </section>
 
     <section class="forest" id="forest" aria-label="The forest within">
-      {recaps.length > 0 && <div class="forest__vine" aria-hidden="true"><span></span></div>}
+      {recaps.length > 0 && <div class="forest__vine" aria-hidden="true"><span></span><i class="forest__bloom"></i></div>}
       <div class="forest__head">
         <h2 class="forest__title">The forest <span class="forest__within">within</span></h2>
         <p class="forest__intro">
@@ -164,6 +164,38 @@ const MOTES = Array.from({ length: 16 }, (_, i) => ({
     </div>
   </main>
 </Layout>
+
+<script>
+  // The field answers the cursor as the sky did: one damped pair of numbers
+  // on the hero, read by its layers at their own depth. Mouse only, never
+  // under reduced motion, and the loop runs only while it has somewhere to go.
+  const hero = document.querySelector<HTMLElement>(".fhero");
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const word = hero?.querySelector<HTMLElement>(".fhero__word");
+  const air = hero?.querySelector<HTMLElement>(".fhero__air");
+  if (hero && fine && !still) {
+    let tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+    const frame = () => {
+      cx += (tx - cx) * 0.1;
+      cy += (ty - cy) * 0.1;
+      // Written on the two moving parts directly: a custom property on the
+      // hero restyled its whole subtree every frame (4x CPU: 0% -> 4%).
+      if (word) word.style.translate = `${(cx * -6).toFixed(2)}px ${(cy * -4).toFixed(2)}px`;
+      if (air) air.style.transform = `translate(${(cx * 22).toFixed(2)}px, ${(cy * 16).toFixed(2)}px)`;
+      if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) requestAnimationFrame(frame);
+      else running = false;
+    };
+    const nudge = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      nudge();
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => { tx = 0; ty = 0; nudge(); }, { passive: true });
+  }
+</script>
 
 <style>
   .field {
@@ -246,7 +278,11 @@ const MOTES = Array.from({ length: 16 }, (_, i) => ({
     padding: clamp(var(--space-12), 9vh, var(--space-24)) var(--space-6);
   }
 
-  .fhero__word { position: relative; z-index: 4; }
+  .fhero__word {
+    position: relative;
+    z-index: 4;
+    /* Nearest the glass: moves against the cursor a little (script below). */
+  }
 
   .fhero__eyebrow {
     font-family: var(--font-display);
@@ -285,6 +321,7 @@ const MOTES = Array.from({ length: 16 }, (_, i) => ({
   }
   /* Over the painting's column only, in front of its soft edge. */
   .fhero__air {
+    /* In front of the painting: drifts with the cursor, further (script). */
     position: absolute;
     z-index: 3;
     right: 0;
@@ -456,6 +493,24 @@ const MOTES = Array.from({ length: 16 }, (_, i) => ({
     from { transform: scale(0); }
     to   { transform: none; }
   }
+  /* The vine ends in a blossom, opening as the last of the forest passes. */
+  .forest__vine { overflow: visible; clip-path: inset(0 -40px -40px -40px); }
+  .forest__bloom {
+    position: absolute;
+    left: 50%;
+    bottom: -14px;
+    width: 40px;
+    height: 40px;
+    margin-left: -20px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23F8D1D1'%3E%3Ccircle cx='20' cy='9' r='8'/%3E%3Ccircle cx='31' cy='20' r='8'/%3E%3Ccircle cx='20' cy='31' r='8'/%3E%3Ccircle cx='9' cy='20' r='8'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='6' fill='%23FCF2F4'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23D0B195'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  @supports (animation-timeline: view()) {
+    html.js .forest__bloom {
+      animation: bud-open linear both;
+      animation-timeline: --forest;
+      animation-range: cover 62% cover 78%;
+    }
+  }
   @media (max-width: 1100px) {
     .forest__vine, .forest__entries :global(.forest-entry)::before { display: none; }
   }
@@ -572,6 +627,7 @@ const MOTES = Array.from({ length: 16 }, (_, i) => ({
     }
     html.js .fhero__img { scale: var(--focal-zoom, 1.14) !important; }
     html.js .forest__vine span { animation: none !important; translate: none !important; }
+    html.js .forest__bloom { animation: none !important; transform: none !important; }
     html.js .fhero__air span { animation: none !important; opacity: .8; }
     html.js .forest__entries :global(.forest-entry)::before { animation: none !important; transform: none !important; }
   }
