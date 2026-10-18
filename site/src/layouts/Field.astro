@@ -44,10 +44,10 @@ const vtName = `dream-${slug}`;
     {/* Cloud banks, full opacity. Placed down the outer edges so they graze
         the composition and never pass behind a line of running text. */}
     <Drift src="island-base"  w={46}  top="10%" left="93%" drift={22} layer="front" />
-    <Drift src="motes"        w={20}  top="22%" left="7%"  drift={28} layer="back" />
+    <Drift src="island-misty" w={22}  top="22%" left="3%"  drift={28} layer="back" flip />
     <Drift src="island-misty" w={40}  top="41%" left="-4%" drift={24} layer="front" flip />
     <Drift src="island-base"  w={50}  top="62%" left="101%" drift={14} layer="back" flip />
-    <Drift src="motes"        w={24}  top="80%" left="9%"  drift={30} layer="front" />
+    <Drift src="island-misty" w={24}  top="80%" left="4%"  drift={30} layer="front" />
     <Drift src="island-misty" w={36}  top="93%" left="97%" drift={26} layer="back" />
 
     <p class="field__back">
@@ -95,7 +95,7 @@ const vtName = `dream-${slug}`;
     </section>
 
     <section class="forest" id="forest" aria-label="The forest within">
-      <div class="forest__vine" aria-hidden="true"><span></span></div>
+      {recaps.length > 0 && <div class="forest__vine" aria-hidden="true"><span></span></div>}
       <div class="forest__head">
         <h2 class="forest__title">The forest within</h2>
         <p class="forest__intro">

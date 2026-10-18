@@ -41,3 +41,13 @@ The 100-round pass on the landing (founder, 2026-10-18). Ten rounds per version;
 | 28 | v2.8 | Grove clearing fades out inside its box (`closest-side`): it showed as a rounded card. | `r28c` contrast-boosted |
 | 29 | v2.9 | Field arrival: the cloud banks part outward to their places (1.6s, `translate`, composes with the scroll hang). | left edges 931→1008, 34→-43 |
 | 30 | **v3.0** | Synthesis. Contrast: 0 fails on landing, three fields, 1440 + 390. Landing 1×: 0.0% slow; 4×: 2.26% (old 2.22%). Kits field: 0.0%. Click → field, Back → 1260/1260. | `contrast.py`, `p5.sh`, `vt.py` |
+| 31 | v3.1 | Whimsy rides a small cloud that floats with it, over the painting's lower rim only (covers the script lettering, not the island). Screen shapes 1024×768, 1800×900, 1920×1080 checked. | `r32c`, `r31a/b` |
+| 32 | v3.2 | A warm lamp follows the pointer in the open sky: reads the published damped pointer, `translate` only, fine pointers only. | `r33` |
+| 33 | v3.3 | Dream names arrive nearest first, a breath apart (per-dream `animation-range`). | `r34` |
+| 34 | v3.4 | Dawn: the sky comes out warm and clears to day as the dreams settle (`.heaven::after`, opacity on the journey). | `r35` |
+| 35 | v3.5 | Phones: the top bank rises less (`cam-far-m`) and stays on the top edge of the open sky. | `r36` |
+| 36 | v3.6 | Each dream has its own aura from §1: tan (Kits), blush (Whimsy), mint (pearl). | `r37` |
+| 37 | v3.7 | Keyboard focus: a separate 3px mint-deep ring. The old rule removed the mask (hard disc) and its outline never showed. | `r38c` |
+| 38 | v3.8 | Tried: a larger scroll cue. **Reverted**: the cue is part of the landing frame, which the founder fixed. | land diff back to v2.0 state |
+| 39 | v3.9 | Field pages: the speck-like `motes` plates → soft `island-misty`. The vine renders only where saplings exist. | `r39` |
+| 40 | **v4.0** | Synthesis. 1×: 0.0%; 4×: 2.54% (old 2.22%). Contrast 0 fails. Click / Back 1260/1260. Reduced motion: two still panels, cushion and pearl in place. | `v4d`, `v4rm`, `p5.sh` |

@@ -117,6 +117,7 @@ const DUST = Array.from({ length: 16 }, (_, i) => ({
 
 const CAMERA = [
   bank("cam-far", 3.6, -20, 1.1),     // upper bank → top edge, behind the dreams
+  bank("cam-far-m", 3.6, -4, 1.1),    // a portrait frame is tall: a shorter rise keeps it on the top edge
   bank("cam-mid", 2.2, 46, 1.12),     // lower bank → bottom edge, in front of them
   passing("cam-mark", 1.4, 0.66),     // the cloud you pass THROUGH
   passing("cam-motes", 1.55, 0.8, wisps),
@@ -219,6 +220,7 @@ const CAMERA = [
               arrive — only that they came out somewhere brighter. */}
           <div class="heaven" aria-hidden="true"></div>
           <div class="rays" aria-hidden="true"></div>
+          <div class="lamp" aria-hidden="true"></div>
           <div class="sky__still" aria-hidden="true">
             <Plane src="sky-far" band={[3.669, 44.27]} w={118} top="4%" left="46%" depth={7} drift={0} />
             <Plane src="cloud-floor" w={150} top="98%" left="50%" depth={12} drift={0} />
@@ -263,6 +265,10 @@ const CAMERA = [
                   loading="eager" decoding="async"
                 />
               </span>
+                {/* The cloud it rides on: it floats with the dream and passes in
+                    front of the painting's lower rim only, inside the zone the
+                    frame already feathers. */}
+                <img class="glimpse__cushion" src={withBase("/images/dream/island-misty.webp")} width="900" height="491" alt="" aria-hidden="true" loading="eager" decoding="async" />
               <span class="glimpse__word">
                 <span class="glimpse__index">02</span>
                 <span class="glimpse__name">Whimsy</span>
@@ -414,6 +420,24 @@ const CAMERA = [
     to   { rotate: 6deg; }
   }
 
+  /* A warm light where the visitor looks. It reads the damped pointer the
+     mark's loop already publishes, so it costs no listener of its own, and
+     it rides `translate` alone. Only where there is a hovering pointer. */
+  .lamp {
+    position: absolute;
+    z-index: -7;
+    left: 50%;
+    top: 50%;
+    width: min(46vw, 620px);
+    aspect-ratio: 1;
+    margin: calc(min(46vw, 620px) / -2) 0 0 calc(min(46vw, 620px) / -2);
+    pointer-events: none;
+    background: radial-gradient(closest-side, rgb(255 251 236 / .75), rgb(252 242 244 / .35) 55%, rgb(252 242 244 / 0));
+    translate: calc(var(--pointer-x, 0) * 50vw) calc(var(--pointer-y, 0) * 50%);
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) { .lamp { display: block; } }
+
   /* Fairy dust. Each mote is its own few-pixel layer, so the whole drift
      costs almost nothing to composite — one big dusted sheet would cost a
      full-viewport layer every frame. */
@@ -440,6 +464,19 @@ const CAMERA = [
     50%  { opacity: .35; }
     70%  { opacity: 1; }
     100% { translate: 6px -70px; opacity: 0; }
+  }
+
+  /* Dawn: you come out of the cloud into a warm, low light that clears to
+     day as the dreams settle. Only inside the passage; the still sky is
+     simply day. */
+  .heaven::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background:
+      radial-gradient(ellipse 90% 60% at 60% 100%, rgb(248 209 209 / .85), rgb(248 209 209 / 0) 75%),
+      linear-gradient(180deg, rgb(252 242 244 / .5), rgb(208 177 149 / .28));
   }
 
   /* The still panel's own framing clouds, behind everything in it. */
@@ -551,9 +588,11 @@ const CAMERA = [
     gap: var(--space-3);
   }
   html.js .glimpse__bob { animation: dream-bob var(--bob, 9s) linear var(--bob-delay, 0s) infinite alternate; }
-  .glimpse--01 { --bob: 9.5s; --bob-delay: -2s; }
-  .glimpse--02 { --bob: 7.8s; --bob-delay: -5s; }
-  .glimpse--03 { --bob: 11s;  --bob-delay: -1s; }
+  /* Each dream's own light, from §1: the Kits' lanterns, Whimsy's blush,
+     the pearl's mint. */
+  .glimpse--01 { --bob: 9.5s; --bob-delay: -2s; --aura: 208 177 149; }
+  .glimpse--02 { --bob: 7.8s; --bob-delay: -5s; --aura: 248 209 209; }
+  .glimpse--03 { --bob: 11s;  --bob-delay: -1s; --aura: 190 236 206; }
   @keyframes dream-bob {
     from { translate: 0 7px; }
     to   { translate: 0 -9px; }
@@ -592,7 +631,7 @@ const CAMERA = [
     border-radius: 50%;
     background:
       radial-gradient(closest-side, rgb(255 253 246) 0 34%, rgb(255 253 246 / .7) 50%, rgb(255 253 246 / 0) 78%),
-      radial-gradient(closest-side, rgb(248 209 209 / .5) 40%, rgb(248 209 209 / 0) 100%);
+      radial-gradient(closest-side, rgb(var(--aura) / .55) 40%, rgb(var(--aura) / 0) 100%);
     /* Lit at rest: a dream is a source of light in its sky, not a sticker
        on it. Hover brings it up the rest of the way. */
     opacity: .8;
@@ -625,6 +664,18 @@ const CAMERA = [
   /* The pearl itself lives in global.css (.pearl): the field page shows
      the same object, so the click carries it across unchanged. */
 
+  .glimpse__cushion {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--size) * .95);
+    width: calc(var(--size) * 1.1);
+    max-width: none;
+    height: auto;
+    translate: -50% -50%;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .glimpse__word { position: relative; z-index: 2; }
   .glimpse__word { display: grid; justify-items: center; text-align: center; }
   /* The number is written by hand, as on the back of a painting. */
   .glimpse__index {
@@ -677,15 +728,27 @@ const CAMERA = [
   .glimpse:hover .glimpse__name,
   .glimpse:focus-visible .glimpse__name { color: var(--mint-deep); }
   .glimpse:active .glimpse__frame { scale: .98; }
+  /* Focus is a ring of its own around the painting. The old rule removed
+     the frame's mask to let an outline show, which turned the soft bleed
+     into a hard disc — and the outline was clipped anyway. The ring is a
+     sibling of the frame, so the painting keeps its edge. 3px mint-deep:
+     4.98:1 on the paper ground. */
   .glimpse:focus-visible { outline: none; }
-  .glimpse:focus-visible .glimpse__frame {
-    outline: 3px solid var(--mint-deep);
-    outline-offset: 6px;
+  .glimpse__bob::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: calc(var(--size) + 16px);
+    aspect-ratio: 1;
+    translate: -50% -8px;
     border-radius: 50%;
-    -webkit-mask-image: none;
-    mask-image: none;
+    border: 3px solid var(--mint-deep);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
   }
-  .glimpse:focus-visible .glimpse__art { border-radius: 50%; }
+  .glimpse:focus-visible .glimpse__bob::after { opacity: 1; }
 
   /* Who can be touched follows the same flip, not a keyframe: a
      pointer-events or visibility keyframe sends the whole scroll animation
@@ -764,6 +827,7 @@ const CAMERA = [
       html.js .mist,
       html.js .heaven,
       html.js .dust,
+      html.js .lamp,
       html.js .glimpse,
       html.js .glimpse__frame::after,
       html.js .glimpse__word {
@@ -773,6 +837,9 @@ const CAMERA = [
         animation-range: contain 0% contain 100%;
       }
       html.js .rig--far    { animation-name: cam-far; }
+      @media (max-width: 600px) {
+        html.js .rig--far  { animation-name: cam-far-m; }
+      }
       html.js .rig--mid    { animation-name: cam-mid; }
       html.js .rig--mark   { animation-name: cam-mark; }
       html.js .rig--motes  { animation-name: cam-motes; }
@@ -792,13 +859,22 @@ const CAMERA = [
       html.js .veil { animation-name: veil-clear; }
       html.js .mist { animation-name: mist-cross; }
       html.js .heaven { animation-name: heaven-rise; }
+      html.js .heaven::after {
+        animation: dawn-clear linear both;
+        animation-timeline: --journey;
+        animation-range: contain 0% contain 100%;
+      }
       html.js .dust { animation-name: dust-in; }
+      html.js .lamp { animation-name: dust-in; }
 
       /* The dreams were always there. They clear as you arrive: present
          under the veil, hazy, then sharp; names last, once they hold still. */
       html.js .glimpse { animation-name: dream-present; }
       html.js .glimpse__frame::after { animation-name: dream-haze; }
       html.js .glimpse__word { animation-name: dream-name; }
+      /* Names arrive nearest first, a breath apart, then all hold still. */
+      html.js .glimpse--01 .glimpse__word { animation-range: contain -4% contain 96%; }
+      html.js .glimpse--03 .glimpse__word { animation-range: contain 4% contain 100%; }
     }
   }
 
@@ -827,6 +903,10 @@ const CAMERA = [
     0%, 44% { opacity: 0; }
     64%, 100% { opacity: 1; }
   }
+  @keyframes dawn-clear {
+    0%, 34% { opacity: 1; }
+    92%, 100% { opacity: 0; }
+  }
   @keyframes heaven-rise {
     0%, 22% { opacity: 0; }
     38%, 100% { opacity: 1; }
@@ -845,14 +925,15 @@ const CAMERA = [
     85%, 100% { opacity: 0; }
   }
   @keyframes dream-name {
-    0%, 70% { opacity: 0; translate: 0 8px; }
-    90%, 100% { opacity: 1; translate: 0 0; }
+    0%, 70% { opacity: 0; translate: 0 10px; }
+    88%, 100% { opacity: 1; translate: 0 0; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     html.js .glimpse__bob { animation: none !important; translate: none !important; }
     html.js .dust span { animation: none !important; opacity: .8; }
     html.js .rays { animation: none !important; }
+    .lamp { display: none !important; }
     html.js .arrival__cue svg { animation: none !important; }
     .glimpse__frame, .glimpse__bob::before, .glimpse__name, .glimpse__name::after, .glimpse__art { transition: none; }
   }
