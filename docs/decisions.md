@@ -29,3 +29,12 @@ Choices the docs did not fix. Newest last.
 | Why | The painted ground is always light. Under a dark OS theme, `tokens.css` turned text cream: forest text measured 1.1:1. `tokens.css` is a verbatim copy of DESIGN_SYSTEM §7 and is not hand-edited. |
 | Alternative | A dark Dreamland: night versions of every plate and painting. Cost: new art for every plate. |
 | Reversible | Yes. Delete the six declarations. |
+
+## 2026-10-19 — No GitHub workflow for the law; the commit hook checks
+
+| | |
+|---|---|
+| What | `.github/workflows/block-law.yml` removed; `.githooks/pre-commit` updated to the law's current hook (`npx blocklint .` and `npm test` on every commit). |
+| Why | Seonso, 2026-10-19: GitHub billing is not the direction; the law made the workflow opt-in (`block-law` 0630c94). The workflow also failed here: it cannot fetch the private law without a token. |
+| Alternative | Keep the workflow and add a `BLOCK_LAW_TOKEN` secret. |
+| Reversible | Yes. `npx github:metaseonso/block-law init --with-ci`. |
