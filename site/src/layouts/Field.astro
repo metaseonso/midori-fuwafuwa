@@ -15,6 +15,9 @@ import Layout from "./Layout.astro";
 import Drift from "../components/Drift.astro";
 import ForestEntry from "../components/ForestEntry.astro";
 import { withBase } from "../lib/url";
+// Fields write words by hand ("within", the source labels), so the face is
+// fetched with the page instead of discovered late in the CSS.
+import caveat600 from "../fonts/caveat-latin-600-normal.woff2?url";
 
 interface Props {
   title: string;
@@ -37,9 +40,23 @@ const eyebrowNo = cut > 0 ? eyebrow.slice(cut + 1) : "";
 // becomes this hero instead of the page cutting to it.
 const slug = Astro.url.pathname.split("/").filter(Boolean).pop();
 const vtName = `dream-${slug}`;
+// The same aura the dream wore in the sky (index.astro, --aura).
+const AURA: Record<string, string> = {
+  "the-kits": "208 177 149",
+  whimsy: "248 209 209",
+  "couple-app": "190 236 206",
+};
+const aura = AURA[slug] ?? "248 209 209";
+// The same focal framing the dream's slot uses in the sky (index.astro), so
+// the painting keeps its crop as it flies in. [transform-origin, zoom].
+const FOCAL: Record<string, [string, number]> = {
+  whimsy: ["62% 18%", 1.32],
+};
+const [focal, focalZoom] = FOCAL[slug] ?? ["50% 50%", 1.14];
 ---
 
 <Layout title={title} description={description}>
+  <link slot="head" rel="preload" as="font" type="font/woff2" href={caveat600} crossorigin />
   <main id="main" class="field dreamground">
     {/* Cloud banks, full opacity. Placed down the outer edges so they graze
         the composition and never pass behind a line of running text. */}
@@ -54,7 +71,7 @@ const vtName = `dream-${slug}`;
       <a href={withBase("/")}>&larr; the Dreamland</a>
     </p>
 
-    <header class="fhero">
+    <header class="fhero" style={`--aura: ${aura}; --focal: ${focal}; --focal-zoom: ${focalZoom};`}>
       <div class="fhero__word">
         <p class="fhero__eyebrow">{eyebrowLabel}{eyebrowNo && <> <span class="fhero__no">{eyebrowNo}</span></>}</p>
         <h1 class="fhero__title">{name}</h1>
@@ -97,7 +114,7 @@ const vtName = `dream-${slug}`;
     <section class="forest" id="forest" aria-label="The forest within">
       {recaps.length > 0 && <div class="forest__vine" aria-hidden="true"><span></span></div>}
       <div class="forest__head">
-        <h2 class="forest__title">The forest within</h2>
+        <h2 class="forest__title">The forest <span class="forest__within">within</span></h2>
         <p class="forest__intro">
           A sapling per monthly consolidation. A fuller grove per season.
         </p>
@@ -230,7 +247,7 @@ const vtName = `dream-${slug}`;
     pointer-events: none;
     background:
       radial-gradient(closest-side, rgb(255 253 246) 0 30%, rgb(255 253 246 / .6) 52%, rgb(255 253 246 / 0) 78%),
-      radial-gradient(closest-side, rgb(248 209 209 / .45) 40%, rgb(248 209 209 / 0) 100%);
+      radial-gradient(closest-side, rgb(var(--aura) / .55) 40%, rgb(var(--aura) / 0) 100%);
   }
   .fhero__title {
     font-size: clamp(2.8rem, 7vw, 5rem);
@@ -285,7 +302,8 @@ const vtName = `dream-${slug}`;
   .fhero__img {
     width: 100%;
     height: auto;
-    scale: 1.14;
+    scale: var(--focal-zoom, 1.14);
+    transform-origin: var(--focal, 50% 50%);
     will-change: translate;
   }
 
@@ -369,6 +387,15 @@ const vtName = `dream-${slug}`;
     color: var(--ink);
     margin: 0 0 var(--space-4);
   }
+  .forest__within {
+    display: inline-block;
+    font-family: var(--font-hand);
+    font-weight: 600;
+    font-size: 1.3em;
+    color: var(--mint-deep);
+    rotate: -4deg;
+    translate: 0 .06em;
+  }
   .forest__intro {
     font-size: clamp(1rem, 1.4vw, 1.2rem);
     line-height: 1.6;
@@ -442,7 +469,7 @@ const vtName = `dream-${slug}`;
       transform: none !important;
       translate: none !important;
     }
-    html.js .fhero__img { scale: 1.14 !important; }
+    html.js .fhero__img { scale: var(--focal-zoom, 1.14) !important; }
     html.js .forest__vine span { animation: none !important; translate: none !important; }
   }
 </style>

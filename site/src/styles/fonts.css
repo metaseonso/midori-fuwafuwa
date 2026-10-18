@@ -75,6 +75,22 @@
   font-family: "Caveat";
   font-style: normal;
   font-weight: 600;
-  font-display: optional;
+  /* Preloaded on the field pages (Field.astro), so swap almost never shows
+     the fallback; `optional` could keep a first visit in it for good. */
+  font-display: swap;
   src: url("../fonts/caveat-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-002F, U+003A-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* The landing writes only the dream numbers in Caveat. A 3KB digits-only cut
+   means it never pulls the 51KB face for three characters, and `block` is
+   safe: the numbers appear late in the journey, long after this has landed.
+   (`optional` on the full face could leave a first visit in the fallback.)
+   Cut with fontTools from @fontsource/caveat's woff (no brotli here). */
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("../fonts/caveat-digits-600-normal.woff") format("woff");
+  unicode-range: U+0030-0039;
 }

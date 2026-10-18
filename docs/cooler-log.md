@@ -51,3 +51,13 @@ The 100-round pass on the landing (founder, 2026-10-18). Ten rounds per version;
 | 38 | v3.8 | Tried: a larger scroll cue. **Reverted**: the cue is part of the landing frame, which the founder fixed. | land diff back to v2.0 state |
 | 39 | v3.9 | Field pages: the speck-like `motes` plates → soft `island-misty`. The vine renders only where saplings exist. | `r39` |
 | 40 | **v4.0** | Synthesis. 1×: 0.0%; 4×: 2.54% (old 2.22%). Contrast 0 fails. Click / Back 1260/1260. Reduced motion: two still panels, cushion and pearl in place. | `v4d`, `v4rm`, `p5.sh` |
+| 41 | v4.1 | The rush is a third wave and asymmetric: uneven sizes, positions, timing; a last wisp passes almost through the lens. The 2×2 grid read as arranged. | `r41`, fine strip `c5` (no dead stretch) |
+| 42 | v4.2 | Click: the unchosen dreams fly past the lens outward (each its own direction, gone by halfway); on Back they come in from depth. | `vt` frames |
+| 43 | v4.3 | Emergence: light opens from the vanishing point behind the dreams as you leave the cloud. 4×: 3.0% (budget 5%). | `r43`, `p5.sh` |
+| 44 | v4.4 | Field hero glow uses its dream's aura (tan / blush / mint). Phone crossing checked. | `r44f`, `r44` |
+| 45 | v4.5 | "The forest *within*": "within" hand-lettered in mint. Same words. | `r45` |
+| 46 | v4.6 | Caveat 600 split: a 3KB digits-only cut (inlined, `block`) for the landing's numbers; the 51KB face only where words use it. Landing 527KB → 481KB (old 479KB). | response sizes |
+| 47 | v4.7 | Fields preload the one hand weight they use (600, `swap`); the 400 face is no longer fetched (−50KB per field). `optional` could leave a first visit in the fallback cursive. | one Caveat request, `fonts.check` true |
+| 48 | v4.8 | Forest icons grow up out of their ground as they enter (transform only). | `r48` |
+| 49 | v4.9 | Whimsy's field hero keeps the sky slot's focal framing, so the flight keeps its crop. Tried and **reverted**: a drift on the lower bank (it moves the landing frame; 4× rose to 3.3%). | `r49` |
+| 50 | **v5.0** | Synthesis. 1×: 0.0%; 4×: 2.52% (old 2.22%); Kits field 4×: 0.0%. Contrast 0 fails (4 views). Click, Back (both directions filmed), reduced motion. blocklint 0, tests 3/3. | `p5.sh`, `vt.py`, `vtback.py`, `v5r` |

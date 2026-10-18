@@ -124,6 +124,7 @@ const CAMERA = [
   passing("cam-isles", 1.2, 0.47),    // near foreground, out past the sides
   rush("cam-rush-a", 0.27, 0.55),
   rush("cam-rush-b", 0.33, 0.62),
+  rush("cam-rush-c", 0.4, 0.6),
   arriving("cam-kits", 2.5),
   arriving("cam-whimsy", 2.9),
   arriving("cam-couple", 3.1),
@@ -176,6 +177,9 @@ const CAMERA = [
               It rises as the mark dissolves and clears as the sky arrives,
               so nothing ever reads as a double exposure. */}
           <div class="mist" aria-hidden="true"></div>
+          {/* Emergence: light opening from the vanishing point as you come
+              out of the cloud. Transform and opacity only. */}
+          <div class="emerge" aria-hidden="true"></div>
 
           <div class="rig rig--motes" aria-hidden="true">
             <Plane src="motes" w={46} top="40%" left="36%" depth={22} drift={0} />
@@ -185,12 +189,17 @@ const CAMERA = [
           {/* The cloud you are inside. Soft on every edge, so a plate can
               grow past the lens without a straight edge ever showing. */}
           <div class="rig rig--rush rig--rush-a" aria-hidden="true">
-            <Plane src="island-base" w={58} top="30%" left="24%" depth={30} drift={0} />
-            <Plane src="island-misty" w={54} top="68%" left="78%" depth={34} drift={0} flip />
+            <Plane src="island-base" w={62} top="27%" left="21%" depth={30} drift={0} />
+            <Plane src="island-misty" w={40} top="74%" left="83%" depth={34} drift={0} flip />
           </div>
           <div class="rig rig--rush rig--rush-b" aria-hidden="true">
-            <Plane src="island-misty" w={56} top="24%" left="74%" depth={40} drift={0} flip />
-            <Plane src="island-base" w={60} top="74%" left="28%" depth={44} drift={0} flip />
+            <Plane src="island-misty" w={50} top="18%" left="69%" depth={40} drift={0} flip />
+            <Plane src="island-base" w={66} top="81%" left="33%" depth={44} drift={0} flip />
+          </div>
+          {/* The last wisp passes almost through the lens, just off centre:
+              that is the moment you are inside the cloud. */}
+          <div class="rig rig--rush rig--rush-c" aria-hidden="true">
+            <Plane src="island-misty" w={34} top="52%" left="61%" depth={26} drift={0} />
           </div>
 
           <div class="rig rig--isles">
@@ -526,6 +535,22 @@ const CAMERA = [
       );
   }
 
+  /* Behind the dreams (same layer, earlier in the page), in front of the
+     banks: the light comes from behind what you are arriving at. */
+  .emerge {
+    position: absolute;
+    z-index: -6;
+    left: 50%;
+    top: var(--vp-y);
+    width: 70vmax;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(closest-side, rgb(255 253 246 / .95), rgb(255 251 236 / .55) 45%, rgb(252 242 244 / 0));
+    display: none;
+  }
+
   .veil {
     position: absolute;
     left: 50%;
@@ -819,6 +844,7 @@ const CAMERA = [
       }
       html.js .sky__still { display: none; }
       html.js .rig--rush { display: block; }
+      html.js .emerge { display: block; }
 
       html.js .rig,
       html.js .arrival__cue,
@@ -826,6 +852,7 @@ const CAMERA = [
       html.js .veil,
       html.js .mist,
       html.js .heaven,
+      html.js .emerge,
       html.js .dust,
       html.js .lamp,
       html.js .glimpse,
@@ -846,6 +873,7 @@ const CAMERA = [
       html.js .rig--isles  { animation-name: cam-isles; }
       html.js .rig--rush-a { animation-name: cam-rush-a; }
       html.js .rig--rush-b { animation-name: cam-rush-b; }
+      html.js .rig--rush-c { animation-name: cam-rush-c; }
       html.js .rig--kits   { animation-name: cam-kits; }
       html.js .rig--whimsy { animation-name: cam-whimsy; }
       html.js .rig--couple { animation-name: cam-couple; }
@@ -859,6 +887,7 @@ const CAMERA = [
       html.js .veil { animation-name: veil-clear; }
       html.js .mist { animation-name: mist-cross; }
       html.js .heaven { animation-name: heaven-rise; }
+      html.js .emerge { animation-name: emerge-bloom; }
       html.js .heaven::after {
         animation: dawn-clear linear both;
         animation-timeline: --journey;
@@ -902,6 +931,11 @@ const CAMERA = [
   @keyframes dust-in {
     0%, 44% { opacity: 0; }
     64%, 100% { opacity: 1; }
+  }
+  @keyframes emerge-bloom {
+    0%, 40% { opacity: 0; transform: scale(.3); }
+    50% { opacity: .85; transform: scale(1); }
+    64%, 100% { opacity: 0; transform: scale(2.2); }
   }
   @keyframes dawn-clear {
     0%, 34% { opacity: 1; }

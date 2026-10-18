@@ -236,6 +236,32 @@ html.js .reveal.is-visible {
   animation-timing-function: var(--ease-out-soft);
 }
 
+/* The dreams you did not choose fly past the lens as you dive into the one
+   you did (only the old page has them: :only-child), and on Back they come
+   in from depth (only the new page has them). The chosen one morphs. */
+::view-transition-old(dream-the-kits):only-child,
+::view-transition-old(dream-whimsy):only-child,
+::view-transition-old(dream-couple-app):only-child {
+  animation: var(--dur-enter) cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+/* Each leaves outward from where it sat in the sky, never across the
+   middle where the chosen painting is landing. */
+::view-transition-old(dream-the-kits):only-child { animation-name: fly-past-left; }
+::view-transition-old(dream-whimsy):only-child { animation-name: fly-past-up; }
+::view-transition-old(dream-couple-app):only-child { animation-name: fly-past-down; }
+::view-transition-new(dream-the-kits):only-child,
+::view-transition-new(dream-whimsy):only-child,
+::view-transition-new(dream-couple-app):only-child {
+  animation: dream-from-depth var(--dur-scene) var(--ease-out-soft) both;
+}
+/* Gone by halfway: they pass the lens, they never linger over the hero. */
+@keyframes fly-past-left { 55%, 100% { opacity: 0; } to { transform: translate(-30vw, 6vh) scale(1.7); } }
+@keyframes fly-past-up   { 55%, 100% { opacity: 0; } to { transform: translate(24vw, -30vh) scale(1.7); } }
+@keyframes fly-past-down { 55%, 100% { opacity: 0; } to { transform: translate(8vw, 34vh) scale(1.7); } }
+@keyframes dream-from-depth {
+  from { transform: scale(0.72); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   ::view-transition-group(*),
