@@ -602,7 +602,7 @@ const CAMERA = [
   }
   .glimpse--01 { --x: 30%; --y: 50%; --size: clamp(320px, 27vw, 440px); --depth: 26px; }
   .glimpse--02 { --x: 71%; --y: 32%; --size: clamp(220px, 18vw, 300px); --depth: 17px; }
-  .glimpse--03 { --x: 57%; --y: 72%; --size: clamp(180px, 14vw, 240px); --depth: 34px; }
+  .glimpse--03 { --x: 58%; --y: 66%; --size: clamp(180px, 14vw, 240px); --depth: 34px; }
 
   /* The whole dream floats — painting and name together — on its own
      slow breath. Its own element, so it never fights the pointer camera on
@@ -631,19 +631,22 @@ const CAMERA = [
     width: 100%;
     aspect-ratio: 1;
     /* Soft round bleed, never a rectangle — and centre-weighted, because
-       we cannot know where a future painting keeps its subject. */
+       we cannot know where a future painting keeps its subject. Full
+       strength out to 74%: the bleed is an edge, not a fade of the art. */
     -webkit-mask-image: radial-gradient(closest-side circle at 50% 50%,
-      #000 62%, rgba(0,0,0,.9) 78%, rgba(0,0,0,.45) 90%, transparent 100%);
+      #000 74%, rgba(0,0,0,.85) 86%, rgba(0,0,0,.4) 94%, transparent 100%);
     mask-image: radial-gradient(closest-side circle at 50% 50%,
-      #000 62%, rgba(0,0,0,.9) 78%, rgba(0,0,0,.45) 90%, transparent 100%);
+      #000 74%, rgba(0,0,0,.85) 86%, rgba(0,0,0,.4) 94%, transparent 100%);
     transition: scale var(--dur-ui) var(--ease-out-soft), translate var(--dur-ui) var(--ease-out-soft);
   }
   /* Depth haze. Zero at rest — DESIGN_SYSTEM §6: art is never dimmed. */
+  /* Sky-coloured, not paper: distance haze is the colour of the air. Cream
+     over the painting turned it sepia, which read as damage, not depth. */
   .glimpse__frame::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: var(--paper);
+    background: #dcf2e4;
     opacity: 0;
   }
   /* A pre-painted glow behind the art, faded in on hover. Opacity only. */
@@ -652,7 +655,7 @@ const CAMERA = [
     position: absolute;
     left: 50%;
     top: calc(var(--size) / 2);
-    width: calc(var(--size) * 1.9);
+    width: calc(var(--size) * 1.45);
     aspect-ratio: 1;
     transform: translate(-50%, -50%);
     border-radius: 50%;
@@ -917,11 +920,11 @@ const CAMERA = [
      ghost — and dissolves only as the mist rises in front of it. */
   @keyframes mark-through {
     0%, 26% { opacity: 1; }
-    44%, 100% { opacity: 0; }
+    37%, 100% { opacity: 0; }
   }
   @keyframes veil-clear {
-    0%, 30% { opacity: 1; }
-    46%, 100% { opacity: 0; }
+    0%, 28% { opacity: 1; }
+    42%, 100% { opacity: 0; }
   }
   /* Peak .72, never 1: the crossing is INSIDE a cloud, so shapes of the
      sky beyond must survive through it. A full whiteout read as a blank page. */
@@ -957,12 +960,12 @@ const CAMERA = [
     40%, 100% { opacity: 1; }
   }
   @keyframes dream-haze {
-    0%, 50% { opacity: .6; }
+    0%, 50% { opacity: .5; }
     85%, 100% { opacity: 0; }
   }
   @keyframes dream-name {
-    0%, 70% { opacity: 0; translate: 0 10px; }
-    88%, 100% { opacity: 1; translate: 0 0; }
+    0%, 58% { opacity: 0; translate: 0 10px; }
+    76%, 100% { opacity: 1; translate: 0 0; }
   }
 
   @media (prefers-reduced-motion: reduce) {

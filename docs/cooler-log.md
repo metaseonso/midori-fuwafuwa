@@ -71,3 +71,13 @@ The 100-round pass on the landing (founder, 2026-10-18). Ten rounds per version;
 | 58 | v5.8 | Phones: the Couple App pearl at 62% with top room. | `r58` |
 | 59 | v5.9 | No-JS check: landing is two still panels (1800px), The Kits field shows every entry and the full vine. | `r59` |
 | 60 | **v6.0** | Synthesis. Send-off trimmed 9 → 7 blooms (+0.2pt at 4×). 4× interleaved: new 3.0% vs old 2.71% (+0.29). Contrast 0 fails. Click / Back both ways. blocklint 0, tests 3/3. An outside design review was commissioned for cycle 7. | `pab.sh`, `vt.py`, `vtback.py` |
+| 61 | v6.1 | Review #3: dream glow 1.9× → 1.45× the slot. Half the sky had gone milky. | `r61` |
+| 62 | v6.2 | Review #4: the round bleed starts later (full strength to 74% in the sky, 66% on the field and in flight). More painting at full strength; still no rectangle. | `r62all` |
+| 63 | v6.3 | Review #8: the field's top-right cloud moves behind the painting (it sat in front of Whimsy's art). | `r63` |
+| 64 | v6.4 | Review #6: on click the old page leaves in 320ms and the new page's words wait 120ms: no title under the flying painting. | `r64` |
+| 65 | v6.5 | Review #2: names arrive 58–76% (was 70–88%), nearest first. | `r65` |
+| 66 | v6.6 | Review #1 (the part inside the founder's concept): the mark dissolves 26–37% (was 26–44%); the veil clears by 42%. Shorter ghost. | `r66` |
+| 67 | v6.7 | Distance haze is sky-coloured (#dcf2e4) at .5: cream haze turned the arriving paintings sepia. | `r67` |
+| 68 | v6.8 | Review #12: forest icons 40 → 52px (grove 56 → 64px). | `r68`, boxes 52×52 |
+| 69 | v6.9 | Review #5: the pearl lifts to (58%, 66%), clear of the lower bank. 1440, 1024, 1800 wide checked. | `r69all` |
+| 70 | **v7.0** | Synthesis. 4× interleaved: new 2.16% vs old 2.62% (now faster than main). 1×: 0.46%. Grain had pushed the field eyebrow to 4.48:1 → ink-green 7.0:1, tagline wood-deep 5.5:1. 0 contrast fails. Skipped from the review: back pill (already 44px, measured), copy moves (founders' words), top-edge clouds (founder's reference frame). | `pab.sh`, `contrast.py` |

@@ -60,7 +60,7 @@ const [focal, focalZoom] = FOCAL[slug] ?? ["50% 50%", 1.14];
   <main id="main" class="field dreamground">
     {/* Cloud banks, full opacity. Placed down the outer edges so they graze
         the composition and never pass behind a line of running text. */}
-    <Drift src="island-base"  w={46}  top="10%" left="93%" drift={22} layer="front" />
+    <Drift src="island-base"  w={46}  top="10%" left="93%" drift={22} layer="back" />
     <Drift src="island-misty" w={22}  top="22%" left="3%"  drift={28} layer="back" flip />
     <Drift src="island-misty" w={40}  top="41%" left="-4%" drift={24} layer="front" flip />
     <Drift src="island-base"  w={50}  top="62%" left="101%" drift={14} layer="back" flip />
@@ -223,7 +223,7 @@ const [focal, focalZoom] = FOCAL[slug] ?? ["50% 50%", 1.14];
     font-size: var(--text-sm);
     letter-spacing: 0.34em;
     text-transform: uppercase;
-    color: var(--mint-deep);
+    color: var(--ink-green); /* mint-deep fell to 4.48:1 on the grained ground */
     margin: 0 0 var(--space-4);
   }
   .fhero__no {
@@ -263,7 +263,7 @@ const [focal, focalZoom] = FOCAL[slug] ?? ["50% 50%", 1.14];
   .fhero__tagline {
     font-size: clamp(1.0625rem, 1.5vw, 1.35rem);
     line-height: 1.62;
-    color: var(--wood);
+    color: var(--wood-deep);
     max-width: 32ch;
     margin: 0;
   }
@@ -289,16 +289,16 @@ const [focal, focalZoom] = FOCAL[slug] ?? ["50% 50%", 1.14];
     view-timeline-name: --frame;
     -webkit-mask-image: radial-gradient(
       closest-side circle at 50% 50%,
-      #000 54%,
-      rgba(0, 0, 0, 0.86) 72%,
-      rgba(0, 0, 0, 0.4) 88%,
+      #000 66%,
+      rgba(0, 0, 0, 0.86) 80%,
+      rgba(0, 0, 0, 0.4) 92%,
       transparent 100%
     );
     mask-image: radial-gradient(
       closest-side circle at 50% 50%,
-      #000 54%,
-      rgba(0, 0, 0, 0.86) 72%,
-      rgba(0, 0, 0, 0.4) 88%,
+      #000 66%,
+      rgba(0, 0, 0, 0.86) 80%,
+      rgba(0, 0, 0, 0.4) 92%,
       transparent 100%
     );
   }

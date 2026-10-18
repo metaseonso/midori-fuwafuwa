@@ -215,11 +215,13 @@ html.js .reveal.is-visible {
   from { opacity: 1; transform: none; }
   to   { opacity: 0; transform: translateY(18px) scale(0.99); }
 }
+/* The old page is gone fast and the new one's words wait a beat, so the
+   two never read as a double exposure under the flying painting. */
 ::view-transition-old(root) {
-  animation: var(--dur-scene) var(--ease-standard) both sink-out;
+  animation: var(--dur-enter) var(--ease-standard) both sink-out;
 }
 ::view-transition-new(root) {
-  animation: var(--dur-scene) var(--ease-out-soft) both sink-in;
+  animation: var(--dur-scene) var(--ease-out-soft) var(--dur-micro) both sink-in;
 }
 
 /* The painting in flight keeps its soft round edge. The field's <img> is
@@ -229,9 +231,9 @@ html.js .reveal.is-visible {
 ::view-transition-image-pair(dream-whimsy),
 ::view-transition-image-pair(dream-couple-app) {
   -webkit-mask-image: radial-gradient(closest-side circle at 50% 50%,
-    #000 54%, rgba(0, 0, 0, 0.86) 72%, rgba(0, 0, 0, 0.4) 88%, transparent 100%);
+    #000 66%, rgba(0, 0, 0, 0.86) 80%, rgba(0, 0, 0, 0.4) 92%, transparent 100%);
   mask-image: radial-gradient(closest-side circle at 50% 50%,
-    #000 54%, rgba(0, 0, 0, 0.86) 72%, rgba(0, 0, 0, 0.4) 88%, transparent 100%);
+    #000 66%, rgba(0, 0, 0, 0.86) 80%, rgba(0, 0, 0, 0.4) 92%, transparent 100%);
 }
 ::view-transition-group(dream-the-kits),
 ::view-transition-group(dream-whimsy),
