@@ -91,3 +91,13 @@ The 100-round pass on the landing (founder, 2026-10-18). Ten rounds per version;
 | 78 | v7.8 | Speculation rules prerender a field on hover (`moderate`, never eager). Verified: the attempt fires on hover; the test browser refuses it only for automation (`PrerenderingDisabledByDevTools`). Not verified: activation in a normal Chrome. | CDP `Preload` events |
 | 79 | v7.9 | No grey tap rectangle on Android (`-webkit-tap-highlight-color: transparent`); the back pill presses on `:active`. | built CSS |
 | 80 | **v8.0** | Synthesis. Caught: the round-73 wisp showed on the landing frame → hidden until `.is-open`. Landing diff back to 7,537 (layer resample only). 1×: 0.46%. 4× interleaved: new 3.42% vs old 3.06% (+0.36, one 12.9% outlier on new). Contrast 0 fails, light and dark. blocklint 0, tests 3/3. | `land.py`, `pab.sh`, `contrast.py` |
+| 81 | v8.1 | Each field has its own air: 16 seeded motes over the painting — lantern gold (Kits), blush dust (Whimsy), mint (Couple App). Field 4×: 0.0%. | `r81` |
+| 82 | v8.2 | Checked: the field pearl carries glint, rim and motes. | `r82c` |
+| 83 | v8.3 | Big screens: dream caps raised to the paintings' own 640px (Kits 640, Whimsy 440, pearl 340); names and numbers grow past 1440. 1440 unchanged. | `r83all` 2560 / 1920 / 1440 |
+| 84 | v8.4 | Field clouds on screen at arrival load eagerly. Couple App largest paint 1256 → ~110ms; Kits 132ms. Layout shift ≤ 0.002 on all 4 pages, both sizes. | PerformanceObserver |
+| 85 | v8.5 | The scrollbar is sage on the sky's mint (`scrollbar-color`), not system grey. | built CSS |
+| 86 | v8.6 | Touch: a tap no longer leaves the hover look stuck on a dream after Back (`@media (hover: none)` override; keyboard focus keeps it). | underline scale: mouse 1, touch 0 |
+| 87 | v8.7 | Filmed the pill → sky flight: the painting lands in its slot. Known: one ~16ms plain-mint frame at the page swap (main had three). | screencast stddev per frame |
+| 88 | v8.8 | The pearl's glint slides 5% on hover, like a reflection as you lean in. | `r88` |
+| 89 | v8.9 | Selected text is ink on mint (`::selection`), 9.7:1. | computed ratio |
+| 90 | **v9.0** | Synthesis. Landing diff 7,537 (unchanged since v2.0: layer resample). 1×: 0.46%. 4× interleaved: new 3.0% vs old 2.69% (+0.31). Whimsy field 4×: 0.45%. Contrast 0 fails light and dark. Click / Back / pill. blocklint 0, tests 3/3. | `v9`, `v9m`, `v9rm` |

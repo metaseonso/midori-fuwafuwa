@@ -53,6 +53,26 @@ const FOCAL: Record<string, [string, number]> = {
   whimsy: ["62% 18%", 1.32],
 };
 const [focal, focalZoom] = FOCAL[slug] ?? ["50% 50%", 1.14];
+// Each field's own air around its painting: the Kits' lantern fireflies,
+// Whimsy's blush dust, the pearl's mint. Seeded, so every build is the same.
+const AIR: Record<string, string[]> = {
+  "the-kits": ["236 196 120", "208 177 149", "255 236 190"],
+  whimsy: ["248 209 209", "255 253 246", "252 242 244"],
+  "couple-app": ["190 236 206", "209 239 222", "248 209 209"],
+};
+const seed = (i: number) => {
+  const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+  return x - Math.floor(x);
+};
+const tints = AIR[slug] ?? AIR.whimsy;
+const MOTES = Array.from({ length: 16 }, (_, i) => ({
+  x: +(8 + seed(i + 7) * 84).toFixed(1),
+  y: +(10 + seed(i + 47) * 80).toFixed(1),
+  d: +(7 + seed(i + 87) * 7).toFixed(1),
+  t: +(7 + seed(i + 127) * 8).toFixed(1),
+  delay: -+(seed(i + 167) * 14).toFixed(1),
+  c: tints[i % tints.length],
+}));
 ---
 
 <Layout title={title} description={description}>
@@ -60,8 +80,8 @@ const [focal, focalZoom] = FOCAL[slug] ?? ["50% 50%", 1.14];
   <main id="main" class="field dreamground">
     {/* Cloud banks, full opacity. Placed down the outer edges so they graze
         the composition and never pass behind a line of running text. */}
-    <Drift src="island-base"  w={46}  top="10%" left="93%" drift={22} layer="back" />
-    <Drift src="island-misty" w={22}  top="22%" left="3%"  drift={28} layer="back" flip />
+    <Drift src="island-base"  w={46}  top="10%" left="93%" drift={22} layer="back" eager />
+    <Drift src="island-misty" w={22}  top="22%" left="3%"  drift={28} layer="back" flip eager />
     <Drift src="island-misty" w={40}  top="41%" left="-4%" drift={24} layer="front" flip />
     <Drift src="island-base"  w={50}  top="62%" left="101%" drift={14} layer="back" flip />
     <Drift src="island-misty" w={24}  top="80%" left="4%"  drift={30} layer="front" />
@@ -78,6 +98,11 @@ const [focal, focalZoom] = FOCAL[slug] ?? ["50% 50%", 1.14];
         <p class="fhero__tagline">{tagline}</p>
       </div>
 
+      <div class="fhero__air" aria-hidden="true">
+        {MOTES.map((m) => (
+          <span style={`--x:${m.x}%; --y:${m.y}%; --d:${m.d}px; --t:${m.t}s; --delay:${m.delay}s; --c:${m.c};`}></span>
+        ))}
+      </div>
       <figure class="fhero__art">
         {image ? (
           <img
@@ -258,6 +283,36 @@ const [focal, focalZoom] = FOCAL[slug] ?? ["50% 50%", 1.14];
       radial-gradient(closest-side, rgb(255 253 246) 0 30%, rgb(255 253 246 / .6) 52%, rgb(255 253 246 / 0) 78%),
       radial-gradient(closest-side, rgb(var(--aura) / .55) 40%, rgb(var(--aura) / 0) 100%);
   }
+  /* Over the painting's column only, in front of its soft edge. */
+  .fhero__air {
+    position: absolute;
+    z-index: 3;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 55%;
+    pointer-events: none;
+  }
+  .fhero__air span {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--d);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, #fff 0 30%, rgb(var(--c)) 55%, rgb(var(--c) / 0));
+    box-shadow: 0 0 calc(var(--d) * 1.8) calc(var(--d) * .5) rgb(var(--c) / .85);
+    opacity: 0;
+  }
+  html.js .fhero__air span { animation: air-rise var(--t) linear var(--delay) infinite; }
+  @keyframes air-rise {
+    0%   { translate: 0 0; opacity: 0; }
+    20%  { opacity: 1; }
+    50%  { opacity: .55; }
+    70%  { opacity: 1; }
+    100% { translate: 8px -60px; opacity: 0; }
+  }
+  @media (max-width: 860px) { .fhero__air { width: 100%; bottom: auto; height: 60%; } }
   .fhero__title {
     font-size: clamp(2.8rem, 7vw, 5rem);
     line-height: 1.0;
@@ -517,6 +572,7 @@ const [focal, focalZoom] = FOCAL[slug] ?? ["50% 50%", 1.14];
     }
     html.js .fhero__img { scale: var(--focal-zoom, 1.14) !important; }
     html.js .forest__vine span { animation: none !important; translate: none !important; }
+    html.js .fhero__air span { animation: none !important; opacity: .8; }
     html.js .forest__entries :global(.forest-entry)::before { animation: none !important; transform: none !important; }
   }
 </style>

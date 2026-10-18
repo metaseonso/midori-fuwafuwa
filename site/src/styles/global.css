@@ -142,6 +142,13 @@ button:focus-visible,
   );
 }
 
+/* The scrollbar is part of the window on Windows and Linux: sage on the
+   sky's own mint instead of the system grey. */
+html { scrollbar-color: var(--sage) #dcefe2; }
+
+/* Selected words in the studio's mint, ink kept: 9.6:1 or better. */
+::selection { background: var(--mint); color: var(--ink); }
+
 /* Overscroll rubber-banding exposes the body, not .dreamground. */
 body { background: #c9edda; }
 
@@ -337,6 +344,11 @@ html.js .reveal.is-visible {
   z-index: 1;
   border-radius: 50%;
   background: radial-gradient(ellipse 13% 8% at 36% 25%, rgb(255 255 255 / .95) 0 45%, rgb(255 255 255 / 0) 100%);
+  transition: translate var(--dur-scene) var(--ease-out-soft);
+}
+/* Lean in and the reflection slides, as light on a real pearl would. */
+@media (hover: hover) {
+  a:hover .pearl__glint { translate: 5% 4%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

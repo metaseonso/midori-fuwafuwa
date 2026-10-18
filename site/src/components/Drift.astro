@@ -21,9 +21,11 @@ interface Props {
   drift: number;
   layer?: "back" | "front";
   flip?: boolean;
+  /** On screen at arrival: load now, not when the browser gets to it. */
+  eager?: boolean;
 }
 
-const { src, w, top, left, drift, layer = "back", flip = false } = Astro.props;
+const { src, w, top, left, drift, layer = "back", flip = false, eager = false } = Astro.props;
 
 // Intrinsic pixel sizes of the painted plates. These have to be on the tag:
 // an absolutely-positioned image sized only by CSS width is 0px tall until
@@ -53,7 +55,7 @@ const inX = parseFloat(left) < 50 ? 7 : -7;
   height={ih}
   alt=""
   aria-hidden="true"
-  loading="lazy"
+  loading={eager ? "eager" : "lazy"}
   decoding="async"
   style={`--w:${w}vw; --top:${top}; --left:${left}; --drift:${drift}vh; --sx:${flip ? -1 : 1}; --in-x:${inX}vw;`}
 />

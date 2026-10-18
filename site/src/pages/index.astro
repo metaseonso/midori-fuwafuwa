@@ -637,9 +637,9 @@ const CAMERA = [
     text-decoration: none;
     color: inherit;
   }
-  .glimpse--01 { --x: 30%; --y: 50%; --size: clamp(320px, 27vw, 440px); --depth: 26px; }
-  .glimpse--02 { --x: 71%; --y: 32%; --size: clamp(220px, 18vw, 300px); --depth: 17px; }
-  .glimpse--03 { --x: 58%; --y: 66%; --size: clamp(180px, 14vw, 240px); --depth: 34px; }
+  .glimpse--01 { --x: 30%; --y: 50%; --size: clamp(320px, 27vw, 640px); --depth: 26px; }
+  .glimpse--02 { --x: 71%; --y: 32%; --size: clamp(220px, 18vw, 440px); --depth: 17px; }
+  .glimpse--03 { --x: 58%; --y: 66%; --size: clamp(180px, 14vw, 340px); --depth: 34px; }
 
   /* The whole dream floats — painting and name together — on its own
      slow breath. Its own element, so it never fights the pointer camera on
@@ -777,9 +777,12 @@ const CAMERA = [
   }
   .glimpse:hover .glimpse__name::after,
   .glimpse:focus-visible .glimpse__name::after { scale: 1 1; }
-  .glimpse--01 .glimpse__name { font-size: 2rem; }
-  .glimpse--02 .glimpse__name { font-size: 1.5rem; }
-  .glimpse--03 .glimpse__name { font-size: 1.3rem; }
+  /* Caps sized to the paintings' own 640px, so a big screen never upscales
+     them; names grow with the sky past 1440. */
+  .glimpse--01 .glimpse__name { font-size: clamp(2rem, 1.4vw, 2.9rem); }
+  .glimpse--02 .glimpse__name { font-size: clamp(1.5rem, 1.05vw, 2.2rem); }
+  .glimpse--03 .glimpse__name { font-size: clamp(1.3rem, .9vw, 1.9rem); }
+  .glimpse__index { font-size: clamp(1.7rem, 1.2vw, 2.4rem); }
   /* The description is the first thing on each field's own page, one click
      away. It stays in the HTML for crawlers and screen readers. */
   .glimpse__line {
@@ -794,6 +797,16 @@ const CAMERA = [
   .glimpse:focus-visible .glimpse__bob::before { opacity: 1; }
   .glimpse:hover .glimpse__name,
   .glimpse:focus-visible .glimpse__name { color: var(--mint-deep); }
+  /* Touch has no hover: a tap leaves :hover stuck, so the lift, glow and
+     underline would still be on when Back returns here. Off on touch-only
+     screens, unless the dream has keyboard focus. */
+  @media (hover: none) {
+    .glimpse:hover:not(:focus-visible) .glimpse__frame { translate: none; scale: none; }
+    .glimpse:hover:not(:focus-visible) .glimpse__art { scale: var(--focal-zoom, 1); }
+    .glimpse:hover:not(:focus-visible) .glimpse__bob::before { opacity: .8; }
+    .glimpse:hover:not(:focus-visible) .glimpse__name { color: var(--ink); }
+    .glimpse:hover:not(:focus-visible) .glimpse__name::after { scale: 0 1; }
+  }
   .glimpse:active .glimpse__frame { scale: .98; }
   /* Focus is a ring of its own around the painting. The old rule removed
      the frame's mask to let an outline show, which turned the soft bleed
