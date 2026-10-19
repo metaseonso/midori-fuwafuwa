@@ -4,6 +4,10 @@
   box-sizing: border-box;
 }
 
+/* The Dreamland is light, always: no dark theme and no browser-forced dark mode (Seonso,
+   2026-10-19). Belt to the <meta name="color-scheme" content="only light"> in Layout.astro. */
+:root { color-scheme: only light; }
+
 /* Smooth in-page jumps, only for visitors who have not asked for less. */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -117,7 +121,7 @@ button:focus-visible,
      §7, not hand-edited) turns the text roles cream under a dark OS theme;
      on this ground that measured 1.1:1. The roles are pinned to their light
      values here, and the browser is told the scheme is light. */
-  color-scheme: light;
+  color-scheme: only light; /* plain "light" here re-allowed forced dark inside it */
   --text-primary: var(--ink);
   --text-emphasis: var(--ink-green);
   --text-muted: var(--wood);

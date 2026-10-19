@@ -38,3 +38,13 @@ Choices the docs did not fix. Newest last.
 | Why | Seonso, 2026-10-19: GitHub billing is not the direction; the law made the workflow opt-in (`block-law` 0630c94). The workflow also failed here: it cannot fetch the private law without a token. |
 | Alternative | Keep the workflow and add a `BLOCK_LAW_TOKEN` secret. |
 | Reversible | Yes. `npx github:metaseonso/block-law init --with-ci`. |
+
+## 2026-10-19 — The site is light, always; browser-forced dark mode is refused
+
+| | |
+|---|---|
+| What | `<meta name="color-scheme" content="only light">` in `site/src/layouts/Layout.astro`; `:root` and `.dreamground` set `color-scheme: only light` in `site/src/styles/global.css`. |
+| Why | Seonso, 2026-10-19: "reject dark mode on the page forever." Brave Night Mode / Chrome Auto Dark repainted the painted sky dark green and the pearl black on phones. Plain `light` on `.dreamground` had re-allowed it inside the sky; `only` forbids it. |
+| Proof | Forced-dark emulation (CDP `Emulation.setAutoDarkModeOverride`, OS dark): landing, sky and fields stay light. |
+| Alternative | A designed night version of every plate and painting. |
+| Reversible | Yes. Remove the meta and the two `only` keywords. |
