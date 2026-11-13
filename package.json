@@ -13,7 +13,7 @@
     "start": "node --import tsx app/main.ts"
   },
   "dependencies": {
-    "@seonso/block-law": "github:metaseonso/block-law"
+    "@seonso/block-law": "github:metaseonso/block-law#main"
   },
   "devDependencies": {
     "tsx": "^4.19.0",
