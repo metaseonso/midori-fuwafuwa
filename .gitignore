@@ -22,3 +22,7 @@ pnpm-debug.log*
 
 # Block Law root dependencies
 /node_modules/
+
+# Python bytecode cache
+__pycache__/
+*.pyc
